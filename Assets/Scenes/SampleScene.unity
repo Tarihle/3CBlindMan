@@ -5635,6 +5635,10 @@ PrefabInstance:
       propertyPath: m_PlayFromStart
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3334727371474119874, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
 --- !u!1 &1267261464
@@ -5786,7 +5790,7 @@ MonoBehaviour:
   m_Height: 0.9
   m_Distance: 1
   m_Player: {fileID: 1133650663}
-  m_Color: {r: 0.79622644, g: 0.3530438, b: 0.7612833, a: 1}
+  m_Color: {r: 0.5764706, g: 0.454902, b: 0.6156863, a: 1}
   m_NumberWaves: 1
   m_AnimationCurve:
     m_Mode: 1

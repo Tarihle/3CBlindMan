@@ -75,6 +75,11 @@ public class SoundEmittingObject : MonoBehaviour
 
     }
 
+    private void OnParticleCollision(GameObject other)
+    {
+        Debug.Log("Super Collision");
+    }
+
     // Update is called once per frame
     void Update()
     {
