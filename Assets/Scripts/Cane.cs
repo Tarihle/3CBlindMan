@@ -43,6 +43,9 @@ public class Cane : MonoBehaviour
     private Scanner m_Scanner;
     [Header("Rolling Scanner Settings")]
     [SerializeField]
+    [Tooltip("Color of the wave")]
+    private Color m_Color = Color.white;
+    [SerializeField]
     [Tooltip("Number of waves to generate when the cane is rolling")]
     private ushort m_NumberWaves = 3;
     [SerializeField]
@@ -84,6 +87,7 @@ public class Cane : MonoBehaviour
         m_Scanner.LifeTime = m_Lifetime;
         m_Scanner.Speed = m_WaveSpeed;
         m_Scanner.AnimationCurve = m_AnimationCurve;
+        m_Scanner.Color = m_Color;
     }
 
     private IEnumerator CaneSonar(Vector3 contactPoint)

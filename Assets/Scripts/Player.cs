@@ -46,6 +46,9 @@ public class Player : MonoBehaviour
     private Scanner m_Scanner;
     [Header("Footsteps Scanner Settings")]
     [SerializeField]
+    [Tooltip("Color of the wave")]
+    private Color m_Color = Color.white;
+    [SerializeField]
     [Tooltip("Number of waves to generate when taking a step")]
     private ushort m_NumberWaves = 1;
     [SerializeField]
@@ -75,6 +78,7 @@ public class Player : MonoBehaviour
         m_Scanner.LifeTime = m_Lifetime;
         m_Scanner.Speed = m_WaveSpeed;
         m_Scanner.AnimationCurve = m_AnimationCurve;
+        m_Scanner.Color = m_Color;
 
         m_PlayerHeight = transform.position.y;
     }

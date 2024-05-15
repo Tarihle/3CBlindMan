@@ -48,6 +48,16 @@ public class Scanner : MonoBehaviour
         }
     }
 
+    private Color m_Color = Color.white;
+    public Color Color
+    {
+        get => m_Color;
+        set
+        {
+            m_Color = value;
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -69,6 +79,7 @@ public class Scanner : MonoBehaviour
         mainSettings.startLifetime = m_LifeTime;
         mainSettings.startSize = m_Size;
         mainSettings.simulationSpeed = m_Speed;
+        mainSettings.startColor = m_Color;
 
         var sizeLifetime = scannerParticleSystem.sizeOverLifetime;
         sizeLifetime.size = m_AnimationCurve;
