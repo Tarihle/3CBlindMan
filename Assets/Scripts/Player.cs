@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
 
     private bool m_IsFootstepPlaying = false;
 
+    private float m_PlayerHeight = 0f;
+
     ///* Player is grounded or not */
     //private bool m_OnGround = true;
 
@@ -73,6 +75,8 @@ public class Player : MonoBehaviour
         m_Scanner.LifeTime = m_Lifetime;
         m_Scanner.Speed = m_WaveSpeed;
         m_Scanner.AnimationCurve = m_AnimationCurve;
+
+        m_PlayerHeight = transform.position.y;
     }
 
     //private void OnCollisionEnter(Collision collision)
@@ -92,14 +96,13 @@ public class Player : MonoBehaviour
 
         m_IsFootstepPlaying = true;
 
-        Vector3 wavePosition = transform.position + Vector3.down;
+        Vector3 wavePosition = transform.position - new Vector3(0f, m_PlayerHeight, 0f);
 
         if (m_NumberWaves == 1)
             m_Scanner.CreateScanner(wavePosition);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
             
-
         yield return new WaitForSeconds(m_DeltaFootstep);
 
         m_IsFootstepPlaying = false;
