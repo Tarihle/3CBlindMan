@@ -86,10 +86,13 @@ public class Player : MonoBehaviour
 
         m_IsFootstepPlaying = true;
 
+        Transform myTransform = transform;
+        myTransform.position = transform.position - Vector3.down;
+
         if (m_NumberWaves == 1)
-            m_Scanner.CreateScanner(transform);
+            m_Scanner.CreateScanner(myTransform);
         else if (m_NumberWaves > 1)
-            StartCoroutine(m_Scanner.CreateMultipleScanner(transform, m_NumberWaves));
+            StartCoroutine(m_Scanner.CreateMultipleScanner(myTransform, m_NumberWaves));
             
 
         yield return new WaitForSeconds(1);
