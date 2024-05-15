@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: fe355cedc4cb69c499c0b6afbc8e7c5d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ScannerPrefab: {fileID: 3404416765859143256, guid: 8b7948042b7ecc04fa3e6cd07ee99c1c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
