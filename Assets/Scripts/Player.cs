@@ -125,7 +125,7 @@ public class Player : MonoBehaviour
             if (Input.GetKey(KeyCode.D))
                 movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
 
-            if (Input.GetAxis("VerticalControllerL") != 0)
+            if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") >= 0)
                 movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
             if (Input.GetAxis("HorizontalControllerL") != 0)
                 movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed * Input.GetAxis("HorizontalControllerL");
@@ -133,6 +133,8 @@ public class Player : MonoBehaviour
 
         if (Input.GetKey(KeyCode.S))
             movement -= m_Direction * m_Speed;
+        if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") < 0)
+            movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
 
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||

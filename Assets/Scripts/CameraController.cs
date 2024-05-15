@@ -29,6 +29,8 @@ public class CameraController : MonoBehaviour
 
     private Cane m_Cane;
 
+    string m_Controller;
+
     //Gyroscope m_Gyroscope;
 
     // Start is called before the first frame update
@@ -37,6 +39,13 @@ public class CameraController : MonoBehaviour
         /* Initializes the mouse position to an unreachable value */
         m_OldMousePos = new UnityEngine.Vector3(Mathf.Infinity, Mathf.Infinity, 0f);
         m_Cane = FindObjectOfType<Cane>();
+
+        m_Controller = Input.GetJoystickNames()[0];
+
+        //for (int i = 0; i < Input.GetJoystickNames().Length; i++)
+        //{
+        //    Debug.Log(Input.GetJoystickNames()[i].Length);
+        //}
     }
 
     void MouseHandler()
@@ -69,11 +78,22 @@ public class CameraController : MonoBehaviour
 
     void StickHandler()
     {
-        if (Input.GetAxis("HorizontalControllerR") > 0.1 || Input.GetAxis("HorizontalControllerR") < -0.1)
-            m_Yaw += Input.GetAxis("HorizontalControllerR") * m_Sensitivity;
+        if (m_Controller.Length == 33)
+        {
+            if (Input.GetAxis("HorizontalControllerR") > 0.1 || Input.GetAxis("HorizontalControllerR") < -0.1)
+                m_Yaw += Input.GetAxis("HorizontalControllerR") * m_Sensitivity;
 
-        if (Input.GetAxis("VerticalControllerR") > 0.1 || Input.GetAxis("VerticalControllerR") < -0.1)
-            m_Pitch += Input.GetAxis("VerticalControllerR") * m_Sensitivity;
+            if (Input.GetAxis("VerticalControllerR") > 0.1 || Input.GetAxis("VerticalControllerR") < -0.1)
+                m_Pitch += Input.GetAxis("VerticalControllerR") * m_Sensitivity;
+        }
+        else if (m_Controller.Length == 19)
+        {
+            if (Input.GetAxis("HorizontalControllerRPS4") > 0.1 || Input.GetAxis("HorizontalControllerRPS4") < -0.1)
+                m_Yaw += Input.GetAxis("HorizontalControllerRPS4") * m_Sensitivity;
+
+            if (Input.GetAxis("VerticalControllerRPS4") > 0.1 || Input.GetAxis("VerticalControllerRPS4") < -0.1)
+                m_Pitch += Input.GetAxis("VerticalControllerRPS4") * m_Sensitivity;
+        }
 
         //Debug.Log("Right stick horizontal: " + Input.GetAxis("HorizontalControllerR") + "\nRight stick vertical: " + Input.GetAxis("VerticalControllerR"));
     }
