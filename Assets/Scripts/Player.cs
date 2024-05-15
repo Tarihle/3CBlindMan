@@ -86,13 +86,12 @@ public class Player : MonoBehaviour
 
         m_IsFootstepPlaying = true;
 
-        Transform myTransform = transform;
-        myTransform.position = transform.position - Vector3.down;
+        Vector3 wavePosition = transform.position + Vector3.down;
 
         if (m_NumberWaves == 1)
-            m_Scanner.CreateScanner(myTransform);
+            m_Scanner.CreateScanner(wavePosition);
         else if (m_NumberWaves > 1)
-            StartCoroutine(m_Scanner.CreateMultipleScanner(myTransform, m_NumberWaves));
+            StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
             
 
         yield return new WaitForSeconds(1);
@@ -136,12 +135,12 @@ public class Player : MonoBehaviour
             StartCoroutine(Footsteps());
         }
 
-        /* Jump */
-        if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.Space) && m_OnGround)
-        {
-            m_Body.AddForce(transform.up * m_JumpHeight, ForceMode.Impulse);
-            m_OnGround = false;
-        }
+        ///* Jump */
+        //if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.Space) && m_OnGround)
+        //{
+        //    m_Body.AddForce(transform.up * m_JumpHeight, ForceMode.Impulse);
+        //    m_OnGround = false;
+        //}
 
         //////////
 

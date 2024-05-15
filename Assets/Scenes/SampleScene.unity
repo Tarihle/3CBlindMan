@@ -5448,8 +5448,8 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_ConstantMin: 0
     m_ConstantMax: 0
-  m_WaveSpeed: 1
-  m_Lifetime: 1
+  m_WaveSpeed: 0.75
+  m_Lifetime: 2
   m_Scale: 20
 --- !u!54 &1133650665
 Rigidbody:

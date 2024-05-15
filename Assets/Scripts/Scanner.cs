@@ -54,9 +54,9 @@ public class Scanner : MonoBehaviour
 
     }
 
-    public void CreateScanner(Transform position)
+    public void CreateScanner(Vector3 position)
     {
-        GameObject scanner = Instantiate(m_ScannerPrefab, position);
+        GameObject scanner = Instantiate(m_ScannerPrefab, position, Quaternion.identity);
         ParticleSystem scannerParticleSystem = scanner.transform.GetChild(0).GetComponent<ParticleSystem>();
 
         if (scannerParticleSystem == null ) 
@@ -76,7 +76,7 @@ public class Scanner : MonoBehaviour
         Destroy(scanner, m_LifeTime + 1);
     }
 
-    public IEnumerator CreateMultipleScanner(Transform position, ushort numberWaves)
+    public IEnumerator CreateMultipleScanner(Vector3 position, ushort numberWaves)
     {
         for (int i = 0; i < numberWaves; i++) 
         {
