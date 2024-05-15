@@ -10,14 +10,21 @@ public class Player : MonoBehaviour
     /* Player's speed */
     [SerializeField]
     [Range(0f, 10f)]
+    [Tooltip("Player's speed")]
     private float m_Speed = 5f;
-    /* Player's jump height */
+    ///* Player's jump height */
+    //[SerializeField]
+    //[Range(10f, 50f)]
+    //private float m_JumpHeight = 5f;
     [SerializeField]
-    [Range(10f, 50f)]
-    private float m_JumpHeight = 5f;
+    [Range(0f, 2f)]
+    [Tooltip("Time between each footstep (in seconds)")]
+    private float m_DeltaFootstep = 1f;
 
-    /* Player is grounded or not */
-    private bool m_OnGround = true;
+    private bool m_IsFootstepPlaying = false;
+
+    ///* Player is grounded or not */
+    //private bool m_OnGround = true;
 
     /* Horizontal angle to calculate player's direction */
     private float m_YawAngle = 0f;
@@ -28,13 +35,8 @@ public class Player : MonoBehaviour
         return m_Direction;
     }
 
-    /* Player's rigidbody */
-    private Rigidbody m_Body;
-
     /* Camera */
     private CameraController m_CameraController;
-
-    private bool m_IsFootstepPlaying = false;
 
     private Cane m_Cane;
     private bool m_IsCaneColliding = false;
@@ -42,22 +44,26 @@ public class Player : MonoBehaviour
     private Scanner m_Scanner;
     [Header("Footsteps Scanner Settings")]
     [SerializeField]
+    [Tooltip("Number of waves to generate when taking a step")]
     private ushort m_NumberWaves = 1;
     [SerializeField]
+    [Tooltip("Acceleration curve of the wave")]
     private ParticleSystem.MinMaxCurve m_AnimationCurve;
     [SerializeField]
     [Range(0f, 1f)]
+    [Tooltip("Speed of the wave (as a percentage, 1 is 100%)")]
     private float m_WaveSpeed = 1f;
     [SerializeField]
+    [Tooltip("Time the wave is visible (in seconds)")]
     private float m_Lifetime = 1f;
     [SerializeField]
+    [Tooltip("Final size of the wave")]
     private float m_Scale = 10f;
 
     // Start is called before the first frame update
     void Start()
     {
         /* Fecthing components */
-        m_Body = GetComponent<Rigidbody>();
         m_CameraController = FindObjectOfType<CameraController>();
         m_Cane = FindObjectOfType<Cane>();
         m_Scanner = GetComponent<Scanner>();
@@ -69,14 +75,14 @@ public class Player : MonoBehaviour
         m_Scanner.AnimationCurve = m_AnimationCurve;
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        /* Grounds the player if the collision was on its feet */
-        float epsilon = transform.localScale.y / 2;
-        if (transform.position.y >= collision.GetContact(0).point.y - epsilon &&
-            transform.position.y <= collision.GetContact(0).point.y + epsilon)
-            m_OnGround = true;
-    }
+    //private void OnCollisionEnter(Collision collision)
+    //{
+    //    /* Grounds the player if the collision was on its feet */
+    //    float epsilon = transform.localScale.y / 2;
+    //    if (transform.position.y >= collision.GetContact(0).point.y - epsilon &&
+    //        transform.position.y <= collision.GetContact(0).point.y + epsilon)
+    //        m_OnGround = true;
+    //}
 
     //Coroutine footsteps
     private IEnumerator Footsteps()
@@ -94,7 +100,7 @@ public class Player : MonoBehaviour
             StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
             
 
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(m_DeltaFootstep);
 
         m_IsFootstepPlaying = false;
     }
@@ -146,6 +152,5 @@ public class Player : MonoBehaviour
 
         /* Moves the player */
         transform.Translate(movement * Time.deltaTime);
-        
     }
 }

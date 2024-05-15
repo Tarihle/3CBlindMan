@@ -5411,8 +5411,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Speed: 3
-  m_JumpHeight: 10
-  m_NumberWaves: 3
+  m_DeltaFootstep: 1
+  m_NumberWaves: 1
   m_AnimationCurve:
     m_Mode: 1
     m_CurveMultiplier: 1
@@ -5450,7 +5450,7 @@ MonoBehaviour:
     m_ConstantMax: 0
   m_WaveSpeed: 0.75
   m_Lifetime: 2
-  m_Scale: 20
+  m_Scale: 10
 --- !u!54 &1133650665
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5668,8 +5668,9 @@ GameObject:
   - component: {fileID: 1605044284}
   - component: {fileID: 1605044283}
   - component: {fileID: 1605044282}
-  - component: {fileID: 1605044281}
   - component: {fileID: 1605044285}
+  - component: {fileID: 1605044281}
+  - component: {fileID: 1605044286}
   m_Layer: 6
   m_Name: Cane
   m_TagString: Untagged
@@ -5707,6 +5708,46 @@ MonoBehaviour:
   m_Height: 0.9
   m_Distance: 1
   m_Player: {fileID: 1133650663}
+  m_NumberWaves: 1
+  m_AnimationCurve:
+    m_Mode: 1
+    m_CurveMultiplier: 1
+    m_CurveMin:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_CurveMax:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 2
+        outSlope: 2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ConstantMin: 0
+    m_ConstantMax: 0
+  m_WaveSpeed: 1
+  m_Lifetime: 1
+  m_Scale: 5
+  m_DeltaScanner: 1
 --- !u!136 &1605044282
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5787,6 +5828,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1605044286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605044279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe355cedc4cb69c499c0b6afbc8e7c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ScannerPrefab: {fileID: 3404416765859143256, guid: 8b7948042b7ecc04fa3e6cd07ee99c1c, type: 3}
 --- !u!1 &2099228516
 GameObject:
   m_ObjectHideFlags: 0
