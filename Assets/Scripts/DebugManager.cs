@@ -40,7 +40,7 @@ public class DebugManager : Singleton<DebugManager>
             m_Sun.enabled = !m_Sun.enabled;
         }
 
-            if (Input.GetKeyDown(KeyCode.V))
+        if (Input.GetKeyDown(KeyCode.V))
         {
             Gamepad.current.SetMotorSpeeds(0.5f, 0.75f);
         }

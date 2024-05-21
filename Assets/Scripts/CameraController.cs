@@ -31,10 +31,7 @@ public class CameraController : Singleton<CameraController>
 
     private Cane m_Cane;
 
-    //string m_Controller = "";
     private Gamepad m_Controller;
-
-    //Gyroscope m_Gyroscope;
 
     // Start is called before the first frame update
     void Start()
@@ -43,17 +40,6 @@ public class CameraController : Singleton<CameraController>
         m_OldMousePos = new UnityEngine.Vector3(Mathf.Infinity, Mathf.Infinity, 0f);
         m_Cane = FindObjectOfType<Cane>();
         m_Controller = Singleton<ControllerManager>.Instance.UsedController;
-
-        //if (Input.GetJoystickNames().Length != 0)
-        //    m_Controller = Input.GetJoystickNames()[0];
-
-        //Debug.Log(Input.GetJoystickNames()[0].Length);
-
-
-        //for (int i = 0; i < Input.GetJoystickNames().Length; i++)
-        //{
-        //    Debug.Log(Input.GetJoystickNames()[i].Length);
-        //}
     }
 
     void MouseHandler()
@@ -86,30 +72,8 @@ public class CameraController : Singleton<CameraController>
 
     void StickHandler()
     {
-        //if (m_Controller.Length != 0)
-        //{
-        //    if (m_Controller.Length == 33)
-        //    {
-        //        if (Input.GetAxis("HorizontalControllerR") > 0.1 || Input.GetAxis("HorizontalControllerR") < -0.1)
-        //            m_Yaw += Input.GetAxis("HorizontalControllerR") * m_Sensitivity;
-
-        //        if (Input.GetAxis("VerticalControllerR") > 0.1 || Input.GetAxis("VerticalControllerR") < -0.1)
-        //            m_Pitch += Input.GetAxis("VerticalControllerR") * m_Sensitivity;
-        //    }
-        //    else if (m_Controller.Length == 19)
-        //    {
-        //        if (Input.GetAxis("HorizontalControllerRPS4") > 0.1 || Input.GetAxis("HorizontalControllerRPS4") < -0.1)
-        //            m_Yaw += Input.GetAxis("HorizontalControllerRPS4") * m_Sensitivity;
-
-        //        if (Input.GetAxis("VerticalControllerRPS4") > 0.1 || Input.GetAxis("VerticalControllerRPS4") < -0.1)
-        //            m_Pitch += Input.GetAxis("VerticalControllerRPS4") * m_Sensitivity;
-        //    }
-        //}
-
         m_Yaw += m_Controller.rightStick.value.x * m_Sensitivity;
         m_Pitch -= m_Controller.rightStick.value.y * m_Sensitivity;
-
-        //Debug.Log("Right stick horizontal: " + Input.GetAxis("HorizontalControllerR") + "\nRight stick vertical: " + Input.GetAxis("VerticalControllerR"));
     }
 
     // Update is called once per frame

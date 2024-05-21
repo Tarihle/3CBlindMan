@@ -13,10 +13,6 @@ public class Player : MonoBehaviour
     [Range(0f, 10f)]
     [Tooltip("Player's speed")]
     private float m_Speed = 5f;
-    ///* Player's jump height */
-    //[SerializeField]
-    //[Range(10f, 50f)]
-    //private float m_JumpHeight = 5f;
     [SerializeField]
     [Range(0f, 2f)]
     [Tooltip("Time between each footstep (in seconds)")]
@@ -25,9 +21,6 @@ public class Player : MonoBehaviour
     private bool m_IsFootstepPlaying = false;
 
     private float m_PlayerHeight = 0f;
-
-    ///* Player is grounded or not */
-    //private bool m_OnGround = true;
 
     /* Horizontal angle to calculate player's direction */
     private float m_YawAngle = 0f;
@@ -86,15 +79,6 @@ public class Player : MonoBehaviour
         m_PlayerHeight = transform.position.y;
     }
 
-    //private void OnCollisionEnter(Collision collision)
-    //{
-    //    /* Grounds the player if the collision was on its feet */
-    //    float epsilon = transform.localScale.y / 2;
-    //    if (transform.position.y >= collision.GetContact(0).point.y - epsilon &&
-    //        transform.position.y <= collision.GetContact(0).point.y + epsilon)
-    //        m_OnGround = true;
-    //}
-
     //Coroutine footsteps
     private IEnumerator Footsteps()
     {
@@ -135,10 +119,6 @@ public class Player : MonoBehaviour
             if (Input.GetKey(KeyCode.D))
                 movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
 
-            //if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") >= 0)
-            //    movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
-            //if (Input.GetAxis("HorizontalControllerL") != 0)
-            //    movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed * Input.GetAxis("HorizontalControllerL");
             if (m_Controller.leftStick.value.y > 0)
                 movement += m_Direction * m_Speed * m_Controller.leftStick.value.y;
             if (m_Controller.leftStick.value.x != 0)
@@ -156,13 +136,6 @@ public class Player : MonoBehaviour
         {
             StartCoroutine(Footsteps());
         }
-
-        ///* Jump */
-        //if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.Space) && m_OnGround)
-        //{
-        //    m_Body.AddForce(transform.up * m_JumpHeight, ForceMode.Impulse);
-        //    m_OnGround = false;
-        //}
 
         //////////
 
