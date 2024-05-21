@@ -11,7 +11,6 @@ public class ControllerManager : Singleton<ControllerManager>
     {
         get
         {
-            Debug.Log(m_Controller.added);
             return m_Controller;
         }
     }

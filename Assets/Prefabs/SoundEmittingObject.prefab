@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3334727371474119874}
   - component: {fileID: 123706831222844135}
   - component: {fileID: 123706831222844130}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SoundEmittingObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
