@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
 public class DS4InputTest : MonoBehaviour
 {
-    private Gamepad m_Controller = null;
+    public Gamepad m_Controller = null;
     private Transform m_Transform;
 
     void Start()

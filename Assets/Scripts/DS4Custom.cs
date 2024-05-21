@@ -15,10 +15,6 @@ public class DS4Custom
 
     public static Gamepad GetController(string layoutFile = null)
     {
-        //Debug.Log(Gamepad.current.name);
-        if (Gamepad.current == null || Gamepad.current.name != "DualShock4GamepadHID")
-            Debug.Log("Wrong/No Gamepad");
-
         // Read layout from JSON file
         string layout = File.ReadAllText(layoutFile == null ? "Assets/DS4.json" : layoutFile);
 
@@ -28,6 +24,7 @@ public class DS4Custom
         var ds4 = Gamepad.current;
         m_Controller = ds4;
         BindControls(m_Controller);
+
         return m_Controller;
     }
 

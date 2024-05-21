@@ -40,6 +40,7 @@ public class Player : MonoBehaviour
 
     /* Camera */
     private CameraController m_CameraController;
+    private Gamepad m_Controller;
 
     private Cane m_Cane;
     private bool m_IsCaneColliding = false;
@@ -71,6 +72,7 @@ public class Player : MonoBehaviour
     {
         /* Fecthing components */
         m_CameraController = FindObjectOfType<CameraController>();
+        m_Controller = Singleton<ControllerManager>.Instance.UsedController;
         m_Cane = FindObjectOfType<Cane>();
         m_Scanner = GetComponent<Scanner>();
 
@@ -133,20 +135,24 @@ public class Player : MonoBehaviour
             if (Input.GetKey(KeyCode.D))
                 movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
 
-            if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") >= 0)
-                movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
-            if (Input.GetAxis("HorizontalControllerL") != 0)
-                movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed * Input.GetAxis("HorizontalControllerL");
+            //if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") >= 0)
+            //    movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
+            //if (Input.GetAxis("HorizontalControllerL") != 0)
+            //    movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed * Input.GetAxis("HorizontalControllerL");
+            if (m_Controller.leftStick.value.y > 0)
+                movement += m_Direction * m_Speed * m_Controller.leftStick.value.y;
+            if (m_Controller.leftStick.value.x != 0)
+                movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed * m_Controller.leftStick.value.x;
         }
 
         if (Input.GetKey(KeyCode.S))
             movement -= m_Direction * m_Speed;
-        if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") < 0)
-            movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
+        if (m_Controller.leftStick.value.y < 0)
+            movement += m_Direction * m_Speed * m_Controller.leftStick.value.y;
 
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||
-            Input.GetAxis("VerticalControllerL") != 0 || Input.GetAxis("HorizontalControllerL") != 0)
+            m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0)
         {
             StartCoroutine(Footsteps());
         }
