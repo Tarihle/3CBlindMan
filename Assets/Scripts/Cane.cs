@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.InputSystem;
 
 public class Cane : MonoBehaviour
 {
@@ -66,6 +67,12 @@ public class Cane : MonoBehaviour
     [Tooltip("Time between each cane echo (in seconds)")]
     private float m_DeltaScanner = 1f;
 
+    [Header("Cane Vibration Settings")]
+    [SerializeField]
+    [Tooltip("Vibration power when colliding with an object")]
+    [Range(0f, 1f)]
+    private float m_VibrationPower = 0.5f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -118,12 +125,17 @@ public class Cane : MonoBehaviour
     {
         if (collision.gameObject.layer == 7)
             StartCoroutine(CaneSonar(collision.GetContact(0).point));
+        else
+            Gamepad.current.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
     }
 
     private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.layer == 8)
+        { 
             m_IsColliding = false;
+            Gamepad.current.SetMotorSpeeds(0f, 0f);
+        }
     }
 
     // Update is called once per frame

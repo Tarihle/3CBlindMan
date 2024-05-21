@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DebugManager : MonoBehaviour
+public class DebugManager : Singleton<DebugManager>
 {
     //[Header("Skybox Material")]
     //[SerializeField]
@@ -40,7 +40,7 @@ public class DebugManager : MonoBehaviour
             m_Sun.enabled = !m_Sun.enabled;
         }
 
-            if (Input.GetKeyDown(KeyCode.V))
+        if (Input.GetKeyDown(KeyCode.V))
         {
             Gamepad.current.SetMotorSpeeds(0.5f, 0.75f);
         }

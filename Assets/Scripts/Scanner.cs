@@ -58,12 +58,6 @@ public class Scanner : MonoBehaviour
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
-
     public void CreateScanner(Vector3 position)
     {
         GameObject scanner = Instantiate(m_ScannerPrefab, position, Quaternion.identity);
@@ -94,11 +88,5 @@ public class Scanner : MonoBehaviour
             CreateScanner(position);
             yield return new WaitForSeconds(0.25f);
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

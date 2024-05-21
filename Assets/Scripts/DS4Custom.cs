@@ -24,6 +24,7 @@ public class DS4Custom
         var ds4 = Gamepad.current;
         m_Controller = ds4;
         BindControls(m_Controller);
+
         return m_Controller;
     }
 

@@ -13,10 +13,6 @@ public class Player : MonoBehaviour
     [Range(0f, 10f)]
     [Tooltip("Player's speed")]
     private float m_Speed = 5f;
-    ///* Player's jump height */
-    //[SerializeField]
-    //[Range(10f, 50f)]
-    //private float m_JumpHeight = 5f;
     [SerializeField]
     [Range(0f, 2f)]
     [Tooltip("Time between each footstep (in seconds)")]
@@ -25,9 +21,6 @@ public class Player : MonoBehaviour
     private bool m_IsFootstepPlaying = false;
 
     private float m_PlayerHeight = 0f;
-
-    ///* Player is grounded or not */
-    //private bool m_OnGround = true;
 
     /* Horizontal angle to calculate player's direction */
     private float m_YawAngle = 0f;
@@ -40,6 +33,7 @@ public class Player : MonoBehaviour
 
     /* Camera */
     private CameraController m_CameraController;
+    private Gamepad m_Controller;
 
     private Cane m_Cane;
     private bool m_IsCaneColliding = false;
@@ -71,6 +65,7 @@ public class Player : MonoBehaviour
     {
         /* Fecthing components */
         m_CameraController = FindObjectOfType<CameraController>();
+        m_Controller = Singleton<ControllerManager>.Instance.UsedController;
         m_Cane = FindObjectOfType<Cane>();
         m_Scanner = GetComponent<Scanner>();
 
@@ -83,15 +78,6 @@ public class Player : MonoBehaviour
 
         m_PlayerHeight = transform.position.y;
     }
-
-    //private void OnCollisionEnter(Collision collision)
-    //{
-    //    /* Grounds the player if the collision was on its feet */
-    //    float epsilon = transform.localScale.y / 2;
-    //    if (transform.position.y >= collision.GetContact(0).point.y - epsilon &&
-    //        transform.position.y <= collision.GetContact(0).point.y + epsilon)
-    //        m_OnGround = true;
-    //}
 
     //Coroutine footsteps
     private IEnumerator Footsteps()
@@ -107,11 +93,54 @@ public class Player : MonoBehaviour
             m_Scanner.CreateScanner(wavePosition);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
-            
+
         yield return new WaitForSeconds(m_DeltaFootstep);
 
         m_IsFootstepPlaying = false;
     }
+
+    Vector3 KeyboardHandler()
+    {
+        Vector3 movement = Vector3.zero;
+        if (!m_IsCaneColliding)
+        {
+            /* Movement */
+            if (Input.GetKey(KeyCode.W))
+                movement += m_Direction * m_Speed;
+            if (Input.GetKey(KeyCode.A))
+                movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
+            if (Input.GetKey(KeyCode.D))
+                movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
+        }
+
+        if (Input.GetKey(KeyCode.S))
+            movement -= m_Direction * m_Speed;
+
+        StartCoroutine(Footsteps());
+
+        return movement;
+    }
+
+    Vector3 StickHandler()
+    {
+        Vector3 movement = Vector3.zero;
+        if (!m_IsCaneColliding)
+        {
+            /* Movement */
+            if (m_Controller.leftStick.value.y > 0)
+                movement += m_Direction * m_Speed * m_Controller.leftStick.value.y;
+            if (m_Controller.leftStick.value.x != 0)
+                movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed * m_Controller.leftStick.value.x;
+        }
+
+        if (m_Controller.leftStick.value.y < 0)
+            movement += m_Direction * m_Speed * m_Controller.leftStick.value.y;
+
+        StartCoroutine(Footsteps());
+
+        return movement;
+    }
+
 
     // Update is called once per frame
     void Update()
@@ -123,40 +152,11 @@ public class Player : MonoBehaviour
         m_IsCaneColliding = m_Cane.GetIsColliding();
 
         //////////Input handling
-        if (!m_IsCaneColliding)
-        {
-            /* Movement */
-            if (Input.GetKey(KeyCode.W))
-                movement += m_Direction * m_Speed;
-            if (Input.GetKey(KeyCode.A))
-                movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
-            if (Input.GetKey(KeyCode.D))
-                movement -= Vector3.Cross(m_Direction, Vector3.up) * m_Speed;
-
-            if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") >= 0)
-                movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
-            if (Input.GetAxis("HorizontalControllerL") != 0)
-                movement += Vector3.Cross(m_Direction, Vector3.up) * m_Speed * Input.GetAxis("HorizontalControllerL");
-        }
-
-        if (Input.GetKey(KeyCode.S))
-            movement -= m_Direction * m_Speed;
-        if (Input.GetAxis("VerticalControllerL") != 0 && Input.GetAxis("VerticalControllerL") < 0)
-            movement += m_Direction * m_Speed * Input.GetAxis("VerticalControllerL");
-
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
-            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||
-            Input.GetAxis("VerticalControllerL") != 0 || Input.GetAxis("HorizontalControllerL") != 0)
-        {
-            StartCoroutine(Footsteps());
-        }
-
-        ///* Jump */
-        //if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.Space) && m_OnGround)
-        //{
-        //    m_Body.AddForce(transform.up * m_JumpHeight, ForceMode.Impulse);
-        //    m_OnGround = false;
-        //}
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+            movement += KeyboardHandler();
+        else if (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0)
+            movement += StickHandler();
 
         //////////
 
