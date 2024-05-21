@@ -1369,6 +1369,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7331998109136144666, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
+      propertyPath: m_RenderAlignment
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331998109136144666, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
+      propertyPath: m_UseCustomVertexStreams
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331998109136144666, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6529194883b0d26468b296e341c7131e, type: 2}
     - target: {fileID: 7331998109136144667, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: ShapeModule.m_Scale.x
       value: 100
