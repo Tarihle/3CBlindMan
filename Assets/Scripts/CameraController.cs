@@ -44,6 +44,9 @@ public class CameraController : MonoBehaviour
         if (Input.GetJoystickNames().Length != 0)
             m_Controller = Input.GetJoystickNames()[0];
 
+        //Debug.Log(Input.GetJoystickNames()[0].Length);
+
+
         //for (int i = 0; i < Input.GetJoystickNames().Length; i++)
         //{
         //    Debug.Log(Input.GetJoystickNames()[i].Length);
