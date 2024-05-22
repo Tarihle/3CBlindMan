@@ -22,17 +22,21 @@ public class Cane : MonoBehaviour
 
     ////////////////////////////////////////////////////////////
 
-    private float m_Angle = 0f;         /* Angle between the cane and the character (in degrees) */
+    private float m_ConstAngle = 0f;        /* Const/Base angle between the cane and the character (in degrees) */
+    private float m_Angle = 0f;             /* Angle between the cane and the character (in degrees) */
 
-    private float m_Size = 0f;          /* Size of the cane (in meters) */
+    private float m_Size = 0f;              /* Size of the cane (in meters) */
 
-    private float m_Offset = 0f;        /* Vertical offset between the player's position and the size of the cane */
+    private float m_ConstOffset = 0f;       /* Const/base vertical offset between the player's position and the size of the cane */
+    private float m_Offset = 0f;            /* Vertical offset between the player's position and the size of the cane */
 
-    private CameraController m_Camera;  /* Camera */
+    private CameraController m_Camera;      /* Camera */
     
-    private bool m_IsPlaying = false;   /* Boolean to check if the sonar is playing */
+    private bool m_IsPlaying = false;       /* Boolean to check if the sonar is playing */
 
-    private bool m_IsColliding = false; /* Boolean to check for collisions with objects */
+    private bool m_IsColliding = false;     /* Boolean to check for collisions with objects */
+
+    private bool m_HoldingCaneUp = false;   /* Boolean to check if the cane is currently up or on the floor */
     
     // IsColliding getter
     public bool GetIsColliding()
@@ -88,8 +92,10 @@ public class Cane : MonoBehaviour
 
         /* Setting the cane's parameters */
         m_Size = Mathf.Sqrt(m_Distance * m_Distance + m_Height * m_Height); /* Pythagoras */
-        m_Angle = Mathf.Asin(m_Distance / m_Size) * 180 / Mathf.PI;
-        m_Offset = m_Player.transform.position.y - m_Size;
+        m_ConstAngle = Mathf.Asin(m_Distance / m_Size) * 180 / Mathf.PI;
+        m_Angle = m_ConstAngle;
+        m_ConstOffset = m_Player.transform.position.y - m_Size;
+        m_Offset = m_ConstOffset;
 
         /* Setting the cane's transformation matrix */
         transform.localPosition = new Vector3(0f, m_Height, 1f);
@@ -146,9 +152,43 @@ public class Cane : MonoBehaviour
         }
     }
 
+    private IEnumerator KeyboardHandler()
+    {
+        float accumulator = 0f;
+
+        if (Input.GetKey(KeyCode.T))
+        {
+            m_Angle += 1f * Time.deltaTime;
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+            m_Offset -= 0.01234f / (m_Size * 0.5f) * Time.deltaTime;
+            m_HoldingCaneUp = true;
+        }
+        else if (Input.GetKeyUp(KeyCode.T) && m_HoldingCaneUp)
+        {
+            while (accumulator < 1f)
+            {
+                m_Angle = Mathf.Lerp(m_Angle, m_ConstAngle, accumulator);
+                m_Offset = Mathf.Lerp(m_Offset, m_ConstOffset, accumulator);
+                accumulator += Time.deltaTime;
+                yield return null;
+            }
+
+            m_Angle = m_ConstAngle;
+            m_Offset = m_ConstOffset;
+            m_HoldingCaneUp = false;
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
+        //////////Input handling
+
+        StartCoroutine(KeyboardHandler());
+
+        //////////
+
         /* Updates the cane's position and angle */
         transform.position = m_Player.transform.position - new Vector3(-0.15f, m_Offset, 0f) + m_Player.GetComponent<Player>().GetDir() * m_Size;
         transform.eulerAngles = new Vector3(-m_Angle, m_Camera.GetYaw(), -15f);

@@ -152,6 +152,7 @@ public class Player : MonoBehaviour
         m_IsCaneColliding = m_Cane.GetIsColliding();
 
         //////////Input handling
+        
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
             movement += KeyboardHandler();
