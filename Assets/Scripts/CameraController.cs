@@ -72,6 +72,9 @@ public class CameraController : Singleton<CameraController>
 
     void StickHandler()
     {
+        if (m_Controller == null)
+            return;
+
         m_Yaw += m_Controller.rightStick.value.x * m_Sensitivity;
         m_Pitch -= m_Controller.rightStick.value.y * m_Sensitivity;
     }
