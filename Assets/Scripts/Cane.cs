@@ -36,7 +36,7 @@ public class Cane : MonoBehaviour
 
     private bool m_IsColliding = false;     /* Boolean to check for collisions with objects */
 
-    private bool m_HoldingCaneUp = false;   /* Boolean to check if the cane is currently up or on the floor */
+    private float m_HoldingCaneUpPower = 0f;/* Boolean to check if the cane is currently up or on the floor */
 
     private bool m_SlamOn = false;          /* Boolean to check if the next sonar is a slam or not */
     
@@ -149,12 +149,14 @@ public class Cane : MonoBehaviour
     {
         if (m_SlamOn)
         {
-            StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 5,
-                m_Scale * 5f,
+            StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 
+                (ushort)(m_NumberWaves * m_HoldingCaneUpPower),
+                m_Scale * m_HoldingCaneUpPower,
                 m_Lifetime,
-                (m_WaveSpeed * 5f > 1f ? 1f : m_WaveSpeed * 5f)));
+                (m_WaveSpeed * m_HoldingCaneUpPower > 1f ? 1f : m_WaveSpeed * m_HoldingCaneUpPower)));
 
             m_SlamOn = false;
+            m_HoldingCaneUpPower = 0f;
         }
         else if (collision.gameObject.layer == 7)
             StartCoroutine(CaneSonar(collision.GetContact(0).point));
@@ -181,9 +183,9 @@ public class Cane : MonoBehaviour
             /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
             /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
             m_Offset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
-            m_HoldingCaneUp = true;
+            m_HoldingCaneUpPower += Time.deltaTime;
         }
-        else if (Input.GetKeyUp(KeyCode.T) && m_HoldingCaneUp)
+        else if (Input.GetKeyUp(KeyCode.T) && m_HoldingCaneUpPower > 0)
         {
             while (accumulator < 1f)
             {
@@ -196,7 +198,6 @@ public class Cane : MonoBehaviour
             m_Angle = m_ConstAngle;
             m_Offset = m_ConstOffset;
             m_SlamOn = true;
-            m_HoldingCaneUp = false;
         }
     }
 
