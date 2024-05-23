@@ -37,6 +37,8 @@ public class Cane : MonoBehaviour
     private bool m_IsColliding = false;     /* Boolean to check for collisions with objects */
 
     private bool m_HoldingCaneUp = false;   /* Boolean to check if the cane is currently up or on the floor */
+
+    private bool m_SlamOn = false;          /* Boolean to check if the next sonar is a slam or not */
     
     // IsColliding getter
     public bool GetIsColliding()
@@ -74,11 +76,19 @@ public class Cane : MonoBehaviour
 
     ////////////////////////////////////////////////////////////
 
-    [Header("Cane Vibration Settings")]
+    [Header("Cane Features Settings")]
     [SerializeField]
     [Tooltip("Vibration power when colliding with an object")]
     [Range(0f, 1f)]
     private float m_VibrationPower = 0.5f;  /* Vibration power when colliding with an object */
+    [SerializeField]
+    [Tooltip("Speed of the action of lifting the cane up")]
+    [Range(1f, 5f)]
+    private float m_LiftUpSpeed = 1f;       /* Speed of the action of lifting the cane up */
+    [SerializeField]
+    [Tooltip("Speed of the action of lifting the cane up")]
+    [Range(1f, 5f)]
+    private float m_SlamSpeed = 1f;       /* Speed of the action of slamming the cane on the ground */
 
     // Start is called before the first frame update
     void Start()
@@ -137,15 +147,24 @@ public class Cane : MonoBehaviour
 
     private void OnCollisionStay(Collision collision)
     {
-        if (collision.gameObject.layer == 7)
+        if (m_SlamOn)
+        {
+            StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 5,
+                m_Scale * 5f,
+                m_Lifetime,
+                (m_WaveSpeed * 5f > 1f ? 1f : m_WaveSpeed * 5f)));
+
+            m_SlamOn = false;
+        }
+        else if (collision.gameObject.layer == 7)
             StartCoroutine(CaneSonar(collision.GetContact(0).point));
-        else
+        else if (collision.gameObject.layer == 8 && Gamepad.current != null)
             Gamepad.current.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.layer == 8)
+        if (collision.gameObject.layer == 8 && Gamepad.current != null)
         { 
             m_IsColliding = false;
             Gamepad.current.SetMotorSpeeds(0f, 0f);
@@ -158,10 +177,10 @@ public class Cane : MonoBehaviour
 
         if (Input.GetKey(KeyCode.T))
         {
-            m_Angle += 1f * Time.deltaTime;
+            m_Angle += m_LiftUpSpeed * Time.deltaTime;
             /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
             /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
-            m_Offset -= 0.01234f / (m_Size * 0.5f) * Time.deltaTime;
+            m_Offset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
             m_HoldingCaneUp = true;
         }
         else if (Input.GetKeyUp(KeyCode.T) && m_HoldingCaneUp)
@@ -170,12 +189,13 @@ public class Cane : MonoBehaviour
             {
                 m_Angle = Mathf.Lerp(m_Angle, m_ConstAngle, accumulator);
                 m_Offset = Mathf.Lerp(m_Offset, m_ConstOffset, accumulator);
-                accumulator += Time.deltaTime;
+                accumulator += Time.deltaTime * m_SlamSpeed;
                 yield return null;
             }
 
             m_Angle = m_ConstAngle;
             m_Offset = m_ConstOffset;
+            m_SlamOn = true;
             m_HoldingCaneUp = false;
         }
     }
