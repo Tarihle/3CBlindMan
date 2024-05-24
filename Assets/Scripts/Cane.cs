@@ -94,6 +94,10 @@ public class Cane : MonoBehaviour
     [Range(1f, 10f)]
     private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
     [SerializeField]
+    [Tooltip("Maximum angle possible when lifting the cane")]
+    [Range(0f, 180f)]
+    private float m_LiftMaxAngle = 90f;       /* Maximum angle possible when lifting the cane */
+    [SerializeField]
     [Tooltip("Speed of the action of lifting the cane up")]
     [Range(1f, 10f)]
     private float m_SlamSpeed = 5f;       /* Speed of the action of slamming the cane on the ground */
@@ -204,11 +208,14 @@ public class Cane : MonoBehaviour
         /* Holds cane up */
         if (Input.GetKey(KeyCode.T) || (m_Controller != null && m_Controller.buttonNorth.isPressed))
         {
-            m_ArmAngle += m_LiftUpSpeed * Time.deltaTime;
-            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
-            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
-            m_VerticalOffset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
-            m_HoldingCaneUpPower += Time.deltaTime;
+            if (m_ArmAngle < m_LiftMaxAngle)
+            {
+                m_ArmAngle += m_LiftUpSpeed * Time.deltaTime;
+                /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+                /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+                m_VerticalOffset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
+                m_HoldingCaneUpPower += Time.deltaTime;
+            }
         }
         /* Slams cane down */
         else if ((Input.GetKeyUp(KeyCode.T) || (m_Controller != null && !m_Controller.buttonNorth.isPressed)) 
