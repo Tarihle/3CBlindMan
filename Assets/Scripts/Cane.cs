@@ -242,7 +242,7 @@ public class Cane : MonoBehaviour
             yield break;
         }
         /* Swing left */
-        else if (Input.GetKey(KeyCode.Q) && !m_IsColliding)
+        else if ((Input.GetKey(KeyCode.Q) || m_Controller.leftTrigger.isPressed) && !m_IsColliding)
         {
             /* Changes swing direction */
             if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
@@ -279,7 +279,7 @@ public class Cane : MonoBehaviour
             yield break;
         }
         /* Swing right */
-        else if (Input.GetKey(KeyCode.E) && !m_IsColliding)
+        else if ((Input.GetKey(KeyCode.E) || m_Controller.rightTrigger.isPressed) && !m_IsColliding)
         {
             /* Changes swing direction */
             if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
@@ -316,7 +316,8 @@ public class Cane : MonoBehaviour
             yield break;
         }
         else if (m_IsColliding
-             || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0))
+             || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0)
+             || (!m_Controller.rightTrigger.isPressed && !m_Controller.rightTrigger.isPressed) && m_YawAngle != 0)
         {
             /* Lerps back to default position */
             while (accumulator < 1f)
