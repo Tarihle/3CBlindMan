@@ -179,10 +179,12 @@ public class Cane : MonoBehaviour
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.layer == 8 && m_Controller != null)
+        if (collision.gameObject.layer == 8)
         { 
             m_IsColliding = false;
-            m_Controller.SetMotorSpeeds(0f, 0f);
+
+            if (m_Controller != null)
+                m_Controller.SetMotorSpeeds(0f, 0f);
         }
     }
 
@@ -222,19 +224,31 @@ public class Cane : MonoBehaviour
 
         float accumulator = 0f;
 
-        if (Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q))
+        if (Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q) && !m_IsColliding)
         {
             yield break;
         }
-        else if (Input.GetKey(KeyCode.Q))
+        else if (Input.GetKey(KeyCode.Q) && !m_IsColliding)
         {
             if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
             || m_YawAngle > 0f)
             {
-                if (!m_SwingDirection && -m_CurrentYawLimit > -m_ConstYawLimit)
+                switch(m_SwingDirection)
                 {
-                    m_CurrentYawLimit += 5f;
-                    m_FanSpeed += 5f;
+                    case false:
+                        m_YawAngle = -m_CurrentYawLimit;
+
+                        if (-m_CurrentYawLimit > -m_ConstYawLimit)
+                        {
+                            m_CurrentYawLimit += 5f;
+                            m_FanSpeed += 5f;
+                        }
+
+                        break;
+                    case true:
+                        m_YawAngle = 0f;
+
+                        break;
                 }
 
                 m_SwingDirection = !m_SwingDirection;
@@ -245,15 +259,27 @@ public class Cane : MonoBehaviour
 
             yield break;
         }
-        else if (Input.GetKey(KeyCode.E))
+        else if (Input.GetKey(KeyCode.E) && !m_IsColliding)
         {
             if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
             || m_YawAngle < 0f)
             {
-                if (!m_SwingDirection && m_CurrentYawLimit < m_ConstYawLimit)
+                switch (m_SwingDirection)
                 {
-                    m_CurrentYawLimit += 5f;
-                    m_FanSpeed += 5f;
+                    case false:
+                        m_YawAngle = m_CurrentYawLimit;
+
+                        if (m_CurrentYawLimit < m_ConstYawLimit)
+                        {
+                            m_CurrentYawLimit += 5f;
+                            m_FanSpeed += 5f;
+                        }
+
+                        break;
+                    case true:
+                        m_YawAngle = 0f;
+
+                        break;
                 }
 
                 m_SwingDirection = !m_SwingDirection;
@@ -264,7 +290,8 @@ public class Cane : MonoBehaviour
 
             yield break;
         }
-        else
+        else if (m_IsColliding
+             || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0))
         {
             while (accumulator < 1f)
             {
@@ -293,8 +320,13 @@ public class Cane : MonoBehaviour
 
         //////////
 
+        float cameraYaw = m_Camera.GetYaw();
+        float cameraYawRad = cameraYaw * Mathf.PI / 180;
+
         /* Updates the cane's position and angle */
-        transform.position = m_Player.transform.position - new Vector3(m_HorizontalOffset, m_VerticalOffset, 0f) + m_Player.GetComponent<Player>().GetDir() * m_Size;
-        transform.eulerAngles = new Vector3(-m_ArmAngle, m_Camera.GetYaw() + m_YawAngle, -15f);
+        transform.position = m_Player.transform.position 
+            - new Vector3(m_HorizontalOffset * Mathf.Cos(cameraYawRad), m_VerticalOffset, m_HorizontalOffset * Mathf.Sin(cameraYawRad)) 
+            + m_Player.GetComponent<Player>().GetDir() * m_Size;
+        transform.eulerAngles = new Vector3(-m_ArmAngle, cameraYaw + m_YawAngle, -15f);
     }
 }
