@@ -157,12 +157,14 @@ public class Cane : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        /* Entering colliding state */
         if (collision.gameObject.layer == 8)
             m_IsColliding = true;
     }
 
     private void OnCollisionStay(Collision collision)
     {
+        /* Creating waves corresponding to the power of the cane slam */
         if (m_SlamOn)
         {
             StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 
@@ -174,14 +176,18 @@ public class Cane : MonoBehaviour
             m_SlamOn = false;
             m_HoldingCaneUpPower = 0f;
         }
-        else if (collision.gameObject.layer == 7)
-            StartCoroutine(CaneSonar(collision.GetContact(0).point));
+        /* Vibrating the controller if colliding with an object */
         else if (collision.gameObject.layer == 8 && m_Controller != null)
             m_Controller.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
+
+        /* Creating sonar if cane is on the ground */
+        if (m_HoldingCaneUpPower == 0f)
+            StartCoroutine(CaneSonar(collision.GetContact(0).point));
     }
 
     private void OnCollisionExit(Collision collision)
     {
+        /* Exiting colliding state */
         if (collision.gameObject.layer == 8)
         { 
             m_IsColliding = false;
