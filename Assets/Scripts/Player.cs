@@ -33,6 +33,7 @@ public class Player : MonoBehaviour
 
     /* Camera */
     private CameraController m_CameraController;
+    /* Controller */
     private Gamepad m_Controller;
 
     private Cane m_Cane;

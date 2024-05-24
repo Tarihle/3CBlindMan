@@ -1020,6 +1020,7 @@ MonoBehaviour:
   m_VibrationPower: 0.5
   m_LiftUpSpeed: 5
   m_SlamSpeed: 5
+  m_FanSpeed: 5
 --- !u!136 &1605044282
 CapsuleCollider:
   m_ObjectHideFlags: 0
