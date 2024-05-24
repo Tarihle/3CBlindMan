@@ -22,21 +22,31 @@ public class Cane : MonoBehaviour
 
     ////////////////////////////////////////////////////////////
 
-    private float m_ConstAngle = 0f;        /* Const/Base angle between the cane and the character (in degrees) */
-    private float m_Angle = 0f;             /* Angle between the cane and the character (in degrees) */
+    private float m_ConstArmAngle = 0f;         /* Const/Base angle between the cane and the character (in degrees) */
+    private float m_ArmAngle = 0f;              /* Angle between the cane and the character (in degrees) */
+    private float m_YawAngle = 0f;              /* Added yaw angle for swing and rattling of the cane (in degrees) */
+    private float m_CurrentYawLimit = 5f;      /* Current yaw angle limit */
+    private const float m_ConstYawLimit = 45f;  /* Final yaw angle limit */
 
-    private float m_Size = 0f;              /* Size of the cane (in meters) */
+    private float m_Size = 0f;                  /* Size of the cane (in meters) */
 
-    private float m_ConstOffset = 0f;       /* Const/base vertical offset between the player's position and the size of the cane */
-    private float m_Offset = 0f;            /* Vertical offset between the player's position and the size of the cane */
+    private float m_ConstVerticalOffset = 0f;   /* Const/base vertical offset between the player's position and the size of the cane */
+    private float m_VerticalOffset = 0f;        /* Vertical offset between the player's position and the size of the cane */
+    private float m_HorizontalOffset = -0.15f;  /* Horizontal offset between the player's and the cane's position */
 
-    private CameraController m_Camera;      /* Camera */
+    private CameraController m_Camera;          /* Camera */
     
-    private bool m_IsPlaying = false;       /* Boolean to check if the sonar is playing */
+    private Gamepad m_Controller;               /* Controller */
 
-    private bool m_IsColliding = false;     /* Boolean to check for collisions with objects */
+    private bool m_IsPlaying = false;           /* Boolean to check if the sonar is playing */
 
-    private bool m_HoldingCaneUp = false;   /* Boolean to check if the cane is currently up or on the floor */
+    private bool m_IsColliding = false;         /* Boolean to check for collisions with objects */
+
+    private float m_HoldingCaneUpPower = 0f;    /* Boolean to check if the cane is currently up or on the floor */
+
+    private bool m_SlamOn = false;              /* Boolean to check if the next sonar is a slam or not */
+
+    private bool m_SwingDirection = false;       /* Boolean to check the direction of the swing (false = outwards, true = inwards) */
     
     // IsColliding getter
     public bool GetIsColliding()
@@ -74,11 +84,27 @@ public class Cane : MonoBehaviour
 
     ////////////////////////////////////////////////////////////
 
-    [Header("Cane Vibration Settings")]
+    [Header("Cane Features Settings")]
     [SerializeField]
     [Tooltip("Vibration power when colliding with an object")]
     [Range(0f, 1f)]
     private float m_VibrationPower = 0.5f;  /* Vibration power when colliding with an object */
+    [SerializeField]
+    [Tooltip("Speed of the action of lifting the cane up")]
+    [Range(1f, 10f)]
+    private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
+    [SerializeField]
+    [Tooltip("Maximum angle possible when lifting the cane")]
+    [Range(0f, 180f)]
+    private float m_LiftMaxAngle = 90f;       /* Maximum angle possible when lifting the cane */
+    [SerializeField]
+    [Tooltip("Speed of the action of lifting the cane up")]
+    [Range(1f, 10f)]
+    private float m_SlamSpeed = 5f;       /* Speed of the action of slamming the cane on the ground */
+    [SerializeField]
+    [Tooltip("Speed of the action of lifting the cane up")]
+    [Range(1f, 10f)]
+    private float m_FanSpeed = 5f;       /* Speed of the action of fanning the cane */
 
     // Start is called before the first frame update
     void Start()
@@ -88,18 +114,19 @@ public class Cane : MonoBehaviour
 
         /* Fetching components */
         m_Camera = FindObjectOfType<CameraController>();
+        m_Controller = Singleton<ControllerManager>.Instance.UsedController;
         m_Scanner = GetComponent<Scanner>();
 
         /* Setting the cane's parameters */
         m_Size = Mathf.Sqrt(m_Distance * m_Distance + m_Height * m_Height); /* Pythagoras */
-        m_ConstAngle = Mathf.Asin(m_Distance / m_Size) * 180 / Mathf.PI;
-        m_Angle = m_ConstAngle;
-        m_ConstOffset = m_Player.transform.position.y - m_Size;
-        m_Offset = m_ConstOffset;
+        m_ConstArmAngle = Mathf.Asin(m_Distance / m_Size) * 180 / Mathf.PI;
+        m_ArmAngle = m_ConstArmAngle;
+        m_ConstVerticalOffset = m_Player.transform.position.y - m_Size;
+        m_VerticalOffset = m_ConstVerticalOffset;
 
         /* Setting the cane's transformation matrix */
         transform.localPosition = new Vector3(0f, m_Height, 1f);
-        transform.eulerAngles = new Vector3(-m_Angle, m_Camera.GetYaw(), 0f);
+        transform.eulerAngles = new Vector3(-m_ArmAngle, m_Camera.GetYaw(), 0f);
         transform.localScale = new Vector3(0.1f, m_Size, 0.1f);
 
         /* Setting scanner parameters */
@@ -113,16 +140,19 @@ public class Cane : MonoBehaviour
     // Creates a "echo" wave at a point in space
     private IEnumerator CaneSonar(Vector3 contactPoint)
     {
+        /* Allowing some time between waves part 1 */
         if (m_IsPlaying)
             yield break;
 
         m_IsPlaying = true;
 
+        /* Creating 1 or multiple waves at once depending on parameters */
         if (m_NumberWaves == 1)
             m_Scanner.CreateScanner(contactPoint);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(contactPoint, m_NumberWaves));
 
+        /* Allowing some time between waves part 2 */
         yield return new WaitForSeconds(m_DeltaScanner);
 
         m_IsPlaying = false;
@@ -131,52 +161,186 @@ public class Cane : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        /* Entering colliding state */
         if (collision.gameObject.layer == 8)
             m_IsColliding = true;
     }
 
     private void OnCollisionStay(Collision collision)
     {
-        if (collision.gameObject.layer == 7)
+        /* Creating waves corresponding to the power of the cane slam */
+        if (m_SlamOn)
+        {
+            StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 
+                (ushort)(m_NumberWaves * m_HoldingCaneUpPower),
+                m_Scale * m_HoldingCaneUpPower,
+                m_Lifetime,
+                (m_WaveSpeed * m_HoldingCaneUpPower > 1f ? 1f : m_WaveSpeed * m_HoldingCaneUpPower)));
+
+            m_SlamOn = false;
+            m_HoldingCaneUpPower = 0f;
+        }
+        /* Vibrating the controller if colliding with an object */
+        else if (collision.gameObject.layer == 8 && m_Controller != null)
+            m_Controller.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
+
+        /* Creating sonar if cane is on the ground */
+        if (m_HoldingCaneUpPower == 0f)
             StartCoroutine(CaneSonar(collision.GetContact(0).point));
-        else
-            Gamepad.current.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
     }
 
     private void OnCollisionExit(Collision collision)
     {
+        /* Exiting colliding state */
         if (collision.gameObject.layer == 8)
         { 
             m_IsColliding = false;
-            Gamepad.current.SetMotorSpeeds(0f, 0f);
+
+            if (m_Controller != null)
+                m_Controller.SetMotorSpeeds(0f, 0f);
         }
     }
 
-    private IEnumerator KeyboardHandler()
+    private IEnumerator CaneHoldSlam()
     {
         float accumulator = 0f;
 
-        if (Input.GetKey(KeyCode.T))
+        /* Holds cane up */
+        if (Input.GetKey(KeyCode.T) || (m_Controller != null && m_Controller.buttonNorth.isPressed))
         {
-            m_Angle += 1f * Time.deltaTime;
-            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
-            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
-            m_Offset -= 0.01234f / (m_Size * 0.5f) * Time.deltaTime;
-            m_HoldingCaneUp = true;
+            if (m_ArmAngle < m_LiftMaxAngle)
+            {
+                m_ArmAngle += m_LiftUpSpeed * Time.deltaTime;
+                /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+                /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+                m_VerticalOffset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
+                m_HoldingCaneUpPower += Time.deltaTime;
+            }
         }
-        else if (Input.GetKeyUp(KeyCode.T) && m_HoldingCaneUp)
+        /* Slams cane down */
+        else if ((Input.GetKeyUp(KeyCode.T) || (m_Controller != null && !m_Controller.buttonNorth.isPressed)) 
+             && m_HoldingCaneUpPower > 0)
         {
+            /* Lerps back to default position */
             while (accumulator < 1f)
             {
-                m_Angle = Mathf.Lerp(m_Angle, m_ConstAngle, accumulator);
-                m_Offset = Mathf.Lerp(m_Offset, m_ConstOffset, accumulator);
-                accumulator += Time.deltaTime;
+                m_ArmAngle = Mathf.Lerp(m_ArmAngle, m_ConstArmAngle, accumulator);
+                m_VerticalOffset = Mathf.Lerp(m_VerticalOffset, m_ConstVerticalOffset, accumulator);
+                accumulator += Time.deltaTime * m_SlamSpeed;
                 yield return null;
             }
 
-            m_Angle = m_ConstAngle;
-            m_Offset = m_ConstOffset;
-            m_HoldingCaneUp = false;
+            m_ArmAngle = m_ConstArmAngle;
+            m_VerticalOffset = m_ConstVerticalOffset;
+            m_SlamOn = true;
+        }
+    }
+
+    private IEnumerator CaneSwingRattle()
+    {
+        if (m_HoldingCaneUpPower > 0)
+            yield break;
+
+        float accumulator = 0f;
+
+        /* Rattle */
+        if (Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q) && !m_IsColliding)
+        {
+            yield break;
+        }
+        /* Swing left */
+        else if ((Input.GetKey(KeyCode.Q) || m_Controller.leftTrigger.isPressed) && !m_IsColliding)
+        {
+            /* Changes swing direction */
+            if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
+            || m_YawAngle > 0f)
+            {
+                switch(m_SwingDirection)
+                {
+                    case false:
+                        /* Security set (avoiding multiple iterations of the following "if" statement) */
+                        m_YawAngle = -m_CurrentYawLimit;
+
+                        if (-m_CurrentYawLimit > -m_ConstYawLimit)
+                        {
+                            m_CurrentYawLimit += 5f;
+                            m_FanSpeed += 5f;
+                        }
+
+                        break;
+                    case true:
+                        /* Security set (avoiding multiple iterations of the previous "if" statement) */
+                        m_YawAngle = 0f;
+
+                        break;
+                }
+
+                m_SwingDirection = !m_SwingDirection;
+            }
+
+            m_YawAngle += m_FanSpeed * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+            m_HorizontalOffset -= (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+
+            yield break;
+        }
+        /* Swing right */
+        else if ((Input.GetKey(KeyCode.E) || m_Controller.rightTrigger.isPressed) && !m_IsColliding)
+        {
+            /* Changes swing direction */
+            if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
+            || m_YawAngle < 0f)
+            {
+                switch (m_SwingDirection)
+                {
+                    case false:
+                        /* Security set (avoiding multiple iterations of the following "if" statement) */
+                        m_YawAngle = m_CurrentYawLimit;
+
+                        if (m_CurrentYawLimit < m_ConstYawLimit)
+                        {
+                            m_CurrentYawLimit += 5f;
+                            m_FanSpeed += 5f;
+                        }
+
+                        break;
+                    case true:
+                        /* Security set (avoiding multiple iterations of the previous "if" statement) */
+                        m_YawAngle = 0f;
+
+                        break;
+                }
+
+                m_SwingDirection = !m_SwingDirection;
+            }
+
+            m_YawAngle -= m_FanSpeed * Time.deltaTime  * (m_SwingDirection ? 1 : -1);
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+            m_HorizontalOffset += (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+
+            yield break;
+        }
+        else if (m_IsColliding
+             || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0)
+             || (!m_Controller.rightTrigger.isPressed && !m_Controller.rightTrigger.isPressed) && m_YawAngle != 0)
+        {
+            /* Lerps back to default position */
+            while (accumulator < 1f)
+            {
+                accumulator += Time.deltaTime * 2;
+
+                m_YawAngle = Mathf.Lerp(m_YawAngle, 0f, accumulator);
+                m_HorizontalOffset = Mathf.Lerp(m_HorizontalOffset, -0.15f, accumulator);
+
+                yield return null;
+            }
+
+            m_YawAngle = 0f;
+            m_HorizontalOffset = -0.15f;
+            m_FanSpeed = 5f;
+            m_CurrentYawLimit = 5f;
         }
     }
 
@@ -185,12 +349,18 @@ public class Cane : MonoBehaviour
     {
         //////////Input handling
 
-        StartCoroutine(KeyboardHandler());
+        StartCoroutine(CaneHoldSlam());
+        StartCoroutine(CaneSwingRattle());
 
         //////////
 
+        float cameraYaw = m_Camera.GetYaw();
+        float cameraYawRad = cameraYaw * Mathf.PI / 180;
+
         /* Updates the cane's position and angle */
-        transform.position = m_Player.transform.position - new Vector3(-0.15f, m_Offset, 0f) + m_Player.GetComponent<Player>().GetDir() * m_Size;
-        transform.eulerAngles = new Vector3(-m_Angle, m_Camera.GetYaw(), -15f);
+        transform.position = m_Player.transform.position 
+            - new Vector3(m_HorizontalOffset * Mathf.Cos(cameraYawRad), m_VerticalOffset, m_HorizontalOffset * Mathf.Sin(cameraYawRad)) 
+            + m_Player.GetComponent<Player>().GetDir() * m_Size;
+        transform.eulerAngles = new Vector3(-m_ArmAngle, cameraYaw + m_YawAngle, -15f);
     }
 }

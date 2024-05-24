@@ -1018,6 +1018,9 @@ MonoBehaviour:
   m_Scale: 5
   m_DeltaScanner: 0.5
   m_VibrationPower: 0.5
+  m_LiftUpSpeed: 5
+  m_SlamSpeed: 5
+  m_FanSpeed: 5
 --- !u!136 &1605044282
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1121,6 +1124,10 @@ PrefabInstance:
     - target: {fileID: 123706831222844129, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
       propertyPath: m_Name
       value: SoundEmittingObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 123706831222844129, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 123706831222844134, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
       propertyPath: m_RootOrder

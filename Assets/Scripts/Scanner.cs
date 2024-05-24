@@ -89,4 +89,31 @@ public class Scanner : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
         }
     }
+
+    public IEnumerator CreateMultipleScannerParameterized(Vector3 position, ushort numberWaves, float size, float lifeTime, float simulationSpeed)
+    {
+        for (int i = 0; i < numberWaves; i++)
+        {
+            GameObject scanner = Instantiate(m_ScannerPrefab, position, Quaternion.identity);
+            ParticleSystem scannerParticleSystem = scanner.transform.GetChild(0).GetComponent<ParticleSystem>();
+
+            if (scannerParticleSystem == null)
+            {
+                Debug.LogError("No particle system available");
+                yield break;
+            }
+
+            var mainSettings = scannerParticleSystem.main;
+            mainSettings.startLifetime = lifeTime;
+            mainSettings.startSize = size;
+            mainSettings.simulationSpeed = simulationSpeed;
+            mainSettings.startColor = m_Color;
+
+            var sizeLifetime = scannerParticleSystem.sizeOverLifetime;
+            sizeLifetime.size = m_AnimationCurve;
+
+            Destroy(scanner, lifeTime + 1);
+            yield return new WaitForSeconds(0.25f);
+        }
+    }
 }
