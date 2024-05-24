@@ -8,58 +8,59 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     [Header("Movement Settings")]
-    /* Player's speed */
     [SerializeField]
     [Range(0f, 10f)]
     [Tooltip("Player's speed")]
-    private float m_Speed = 5f;
+    private float m_Speed = 5f;         /* Player's speed */
     [SerializeField]
     [Range(0f, 2f)]
     [Tooltip("Time between each footstep (in seconds)")]
-    private float m_DeltaFootstep = 1f;
+    private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
 
-    private bool m_IsFootstepPlaying = false;
+    ////////////////////////////////////////////////////////////
 
-    private float m_PlayerHeight = 0f;
+    private bool m_IsFootstepPlaying = false;   /* Boolean to check if the footsteps are playing */
 
-    /* Horizontal angle to calculate player's direction */
-    private float m_YawAngle = 0f;
-    /* Player's direction */
-    private Vector3 m_Direction = Vector3.zero;
+    private float m_PlayerHeight = 0f;          /* Player's height */
+
+    private Gamepad m_Controller;               /* Controller */
+
+    private Cane m_Cane;                        /* Cane */
+    private bool m_IsCaneColliding = false;     /* Boolean to check if the cane is currently colliding with an object */
+
+    private CameraController m_CameraController;/* Camera */
+    private float m_YawAngle = 0f;              /* Horizontal angle to calculate player's direction */
+    private Vector3 m_Direction = Vector3.zero; /* Player's direction */
+
+    // Direction getter
     public Vector3 GetDir()
     {
         return m_Direction;
     }
 
-    /* Camera */
-    private CameraController m_CameraController;
-    /* Controller */
-    private Gamepad m_Controller;
+    ////////////////////////////////////////////////////////////
 
-    private Cane m_Cane;
-    private bool m_IsCaneColliding = false;
-
-    private Scanner m_Scanner;
+    private Scanner m_Scanner;                              /* Scanner */
     [Header("Footsteps Scanner Settings")]
     [SerializeField]
     [Tooltip("Color of the wave")]
-    private Color m_Color = Color.white;
+    private Color m_Color = Color.white;                    /* Color of the wave */
     [SerializeField]
     [Tooltip("Number of waves to generate when taking a step")]
-    private ushort m_NumberWaves = 1;
+    private ushort m_NumberWaves = 1;                       /* Number of waves to generate when taking a step */
     [SerializeField]
     [Tooltip("Acceleration curve of the wave")]
-    private ParticleSystem.MinMaxCurve m_AnimationCurve;
+    private ParticleSystem.MinMaxCurve m_AnimationCurve;    /* Acceleration curve of the wave */
     [SerializeField]
     [Range(0f, 1f)]
     [Tooltip("Speed of the wave (as a percentage, 1 is 100%)")]
-    private float m_WaveSpeed = 1f;
+    private float m_WaveSpeed = 1f;                         /* Speed of the wave (as a percentage, 1 is 100%) */
     [SerializeField]
     [Tooltip("Time the wave is visible (in seconds)")]
-    private float m_Lifetime = 1f;
+    private float m_Lifetime = 1f;                          /* Time the wave is visible (in seconds) */
     [SerializeField]
     [Tooltip("Final size of the wave")]
-    private float m_Scale = 10f;
+    private float m_Scale = 10f;                            /* Final size of the wave */
 
     // Start is called before the first frame update
     void Start()
@@ -77,24 +78,29 @@ public class Player : MonoBehaviour
         m_Scanner.AnimationCurve = m_AnimationCurve;
         m_Scanner.Color = m_Color;
 
+        /* Setting player parameters */
         m_PlayerHeight = transform.position.y;
     }
 
     //Coroutine footsteps
     private IEnumerator Footsteps()
     {
+        /* Allowing some time between waves/sounds part 1 */
         if (m_IsFootstepPlaying)
             yield break;
 
         m_IsFootstepPlaying = true;
 
+        /* Coordinates of the player on the ground */
         Vector3 wavePosition = transform.position - new Vector3(0f, m_PlayerHeight, 0f);
 
+        /* Creating 1 or multiple waves at once depending on parameters */
         if (m_NumberWaves == 1)
             m_Scanner.CreateScanner(wavePosition);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
 
+        /* Allowing some time between waves/sounds part 2 */
         yield return new WaitForSeconds(m_DeltaFootstep);
 
         m_IsFootstepPlaying = false;

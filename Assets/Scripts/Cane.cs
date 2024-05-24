@@ -136,7 +136,7 @@ public class Cane : MonoBehaviour
     // Creates a "echo" wave at a point in space
     private IEnumerator CaneSonar(Vector3 contactPoint)
     {
-        /* Allowing some time between waves part 1*/
+        /* Allowing some time between waves part 1 */
         if (m_IsPlaying)
             yield break;
 
