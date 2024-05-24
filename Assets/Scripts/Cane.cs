@@ -136,16 +136,19 @@ public class Cane : MonoBehaviour
     // Creates a "echo" wave at a point in space
     private IEnumerator CaneSonar(Vector3 contactPoint)
     {
+        /* Allowing some time between waves part 1*/
         if (m_IsPlaying)
             yield break;
 
         m_IsPlaying = true;
 
+        /* Creating 1 or multiple waves at once depending on parameters */
         if (m_NumberWaves == 1)
             m_Scanner.CreateScanner(contactPoint);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(contactPoint, m_NumberWaves));
 
+        /* Allowing some time between waves part 2 */
         yield return new WaitForSeconds(m_DeltaScanner);
 
         m_IsPlaying = false;
@@ -192,6 +195,7 @@ public class Cane : MonoBehaviour
     {
         float accumulator = 0f;
 
+        /* Holds cane up */
         if (Input.GetKey(KeyCode.T) || (m_Controller != null && m_Controller.buttonNorth.isPressed))
         {
             m_ArmAngle += m_LiftUpSpeed * Time.deltaTime;
@@ -200,9 +204,11 @@ public class Cane : MonoBehaviour
             m_VerticalOffset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
             m_HoldingCaneUpPower += Time.deltaTime;
         }
+        /* Slams cane down */
         else if ((Input.GetKeyUp(KeyCode.T) || (m_Controller != null && !m_Controller.buttonNorth.isPressed)) 
              && m_HoldingCaneUpPower > 0)
         {
+            /* Lerps back to default position */
             while (accumulator < 1f)
             {
                 m_ArmAngle = Mathf.Lerp(m_ArmAngle, m_ConstArmAngle, accumulator);
@@ -224,18 +230,22 @@ public class Cane : MonoBehaviour
 
         float accumulator = 0f;
 
+        /* Rattle */
         if (Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q) && !m_IsColliding)
         {
             yield break;
         }
+        /* Swing left */
         else if (Input.GetKey(KeyCode.Q) && !m_IsColliding)
         {
+            /* Changes swing direction */
             if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
             || m_YawAngle > 0f)
             {
                 switch(m_SwingDirection)
                 {
                     case false:
+                        /* Security set (avoiding multiple iterations of the following "if" statement) */
                         m_YawAngle = -m_CurrentYawLimit;
 
                         if (-m_CurrentYawLimit > -m_ConstYawLimit)
@@ -246,6 +256,7 @@ public class Cane : MonoBehaviour
 
                         break;
                     case true:
+                        /* Security set (avoiding multiple iterations of the previous "if" statement) */
                         m_YawAngle = 0f;
 
                         break;
@@ -255,18 +266,23 @@ public class Cane : MonoBehaviour
             }
 
             m_YawAngle += m_FanSpeed * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
             m_HorizontalOffset -= (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
 
             yield break;
         }
+        /* Swing right */
         else if (Input.GetKey(KeyCode.E) && !m_IsColliding)
         {
+            /* Changes swing direction */
             if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
             || m_YawAngle < 0f)
             {
                 switch (m_SwingDirection)
                 {
                     case false:
+                        /* Security set (avoiding multiple iterations of the following "if" statement) */
                         m_YawAngle = m_CurrentYawLimit;
 
                         if (m_CurrentYawLimit < m_ConstYawLimit)
@@ -277,6 +293,7 @@ public class Cane : MonoBehaviour
 
                         break;
                     case true:
+                        /* Security set (avoiding multiple iterations of the previous "if" statement) */
                         m_YawAngle = 0f;
 
                         break;
@@ -286,6 +303,8 @@ public class Cane : MonoBehaviour
             }
 
             m_YawAngle -= m_FanSpeed * Time.deltaTime  * (m_SwingDirection ? 1 : -1);
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
             m_HorizontalOffset += (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
 
             yield break;
@@ -293,6 +312,7 @@ public class Cane : MonoBehaviour
         else if (m_IsColliding
              || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0))
         {
+            /* Lerps back to default position */
             while (accumulator < 1f)
             {
                 accumulator += Time.deltaTime * 2;
