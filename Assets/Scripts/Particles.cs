@@ -13,7 +13,10 @@ public class Particles : MonoBehaviour
     [Header("Particles Settings")]
     [SerializeField] 
     private Color m_Color = Color.white;
-    
+    [SerializeField]
+    [Range(0f, 0.2f)]
+    private float m_ParticleSize = 0.05f;
+
     private ParticleSystem m_ParticleSystem;
     private SphereCollider m_RenderSphere;
 
@@ -32,6 +35,7 @@ public class Particles : MonoBehaviour
 
         var SystemMain = m_ParticleSystem.main;
         SystemMain.startColor = m_Color;
+        SystemMain.startSize = m_ParticleSize;
     }
 
     private void OnTriggerEnter(Collider other)
