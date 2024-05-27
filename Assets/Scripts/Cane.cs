@@ -91,7 +91,7 @@ public class Cane : MonoBehaviour
     private float m_VibrationPower = 0.5f;  /* Vibration power when colliding with an object */
     [SerializeField]
     [Tooltip("Speed of the action of lifting the cane up")]
-    [Range(1f, 10f)]
+    [Range(1f, 50f)]
     private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
     [SerializeField]
     [Tooltip("Maximum angle possible when lifting the cane")]
