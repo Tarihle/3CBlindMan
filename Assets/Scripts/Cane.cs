@@ -95,16 +95,20 @@ public class Cane : MonoBehaviour
     private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
     [SerializeField]
     [Tooltip("Maximum angle possible when lifting the cane")]
-    [Range(0f, 180f)]
-    private float m_LiftMaxAngle = 90f;       /* Maximum angle possible when lifting the cane */
+    [Range(1f, 180f)]
+    private float m_LiftMaxAngle = 90f;     /* Maximum angle possible when lifting the cane */
     [SerializeField]
     [Tooltip("Speed of the action of lifting the cane up")]
     [Range(1f, 10f)]
-    private float m_SlamSpeed = 5f;       /* Speed of the action of slamming the cane on the ground */
+    private float m_SlamSpeed = 5f;         /* Speed of the action of slamming the cane on the ground */
+    [SerializeField]
+    [Tooltip("Power of the slam in relation to the angle the cane is held at")]
+    [Range(0.1f, 1f)]
+    private float m_SlamPowerFactor = 0.5f; /* Power of the slam in relation to the angle the cane is held at */
     [SerializeField]
     [Tooltip("Speed of the action of lifting the cane up")]
     [Range(1f, 10f)]
-    private float m_FanSpeed = 5f;       /* Speed of the action of fanning the cane */
+    private float m_FanSpeed = 5f;          /* Speed of the action of fanning the cane */
 
     // Start is called before the first frame update
     void Start()
@@ -214,7 +218,7 @@ public class Cane : MonoBehaviour
                 /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
                 /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
                 m_VerticalOffset -= (0.01234f * m_LiftUpSpeed) / (m_Size * 0.5f) * Time.deltaTime;
-                m_HoldingCaneUpPower += Time.deltaTime;
+                m_HoldingCaneUpPower += m_LiftUpSpeed * Time.deltaTime * m_SlamPowerFactor;
             }
         }
         /* Slams cane down */
