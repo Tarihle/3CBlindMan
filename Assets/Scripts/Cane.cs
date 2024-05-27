@@ -249,7 +249,7 @@ public class Cane : MonoBehaviour
             yield break;
         }
         /* Swing left */
-        else if ((Input.GetKey(KeyCode.Q) || m_Controller.leftTrigger.isPressed) && !m_IsColliding)
+        else if ((Input.GetKey(KeyCode.Q) || (m_Controller != null && m_Controller.leftTrigger.isPressed)) && !m_IsColliding)
         {
             /* Changes swing direction */
             if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
@@ -286,7 +286,7 @@ public class Cane : MonoBehaviour
             yield break;
         }
         /* Swing right */
-        else if ((Input.GetKey(KeyCode.E) || m_Controller.rightTrigger.isPressed) && !m_IsColliding)
+        else if ((Input.GetKey(KeyCode.E) || (m_Controller != null && m_Controller.rightTrigger.isPressed)) && !m_IsColliding)
         {
             /* Changes swing direction */
             if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
@@ -323,8 +323,9 @@ public class Cane : MonoBehaviour
             yield break;
         }
         else if (m_IsColliding
-             || (!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q) && m_YawAngle != 0)
-             || (!m_Controller.rightTrigger.isPressed && !m_Controller.rightTrigger.isPressed) && m_YawAngle != 0)
+             || ((!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q))
+             || m_Controller != null && !m_Controller.rightTrigger.isPressed && !m_Controller.rightTrigger.isPressed)
+             && m_YawAngle != 0)
         {
             /* Lerps back to default position */
             while (accumulator < 1f)
@@ -359,7 +360,7 @@ public class Cane : MonoBehaviour
 
         /* Updates the cane's position and angle */
         transform.position = m_Player.transform.position 
-            - new Vector3(m_HorizontalOffset * Mathf.Cos(cameraYawRad), m_VerticalOffset, m_HorizontalOffset * Mathf.Sin(cameraYawRad)) 
+            - new Vector3(m_HorizontalOffset * Mathf.Cos(cameraYawRad), m_VerticalOffset, m_HorizontalOffset * -Mathf.Sin(cameraYawRad)) 
             + m_Player.GetComponent<Player>().GetDir() * m_Size;
         transform.eulerAngles = new Vector3(-m_ArmAngle, cameraYaw + m_YawAngle, -15f);
     }
