@@ -11,14 +11,17 @@ public class Cane : MonoBehaviour
     [SerializeField]
     [Range(0.5f, 1.5f)] 
     [Tooltip ("Height where the character holds the cane (in meters)")]
-    private float m_Height;         /* Height where the character holds the cane (in meters) */
+    private float m_Height;                 /* Height where the character holds the cane (in meters) */
     [SerializeField] 
     [Range(0.5f, 1.5f)] 
     [Tooltip ("Distance from the player, where the cane is touching the ground (in meters)")]
-    private float m_Distance;       /* Distance from the player, where the cane is touching the ground (in meters) */
+    private float m_Distance;               /* Distance from the player, where the cane is touching the ground (in meters) */
     [SerializeField]
     [Tooltip ("Player to follow")]
-    private GameObject m_Player;    /* Player to follow */
+    private GameObject m_Player;            /* Player to follow */
+    [SerializeField]
+    [Tooltip("Possibility to activate/de-activate idle sonar")]
+    private bool m_IsIdleSonarOn = true;    /* Possibility to activate/de-activate idle sonar */
 
     ////////////////////////////////////////////////////////////
 
@@ -167,7 +170,11 @@ public class Cane : MonoBehaviour
     {
         /* Entering colliding state */
         if (collision.gameObject.layer == 8)
+        {
             m_IsColliding = true;
+
+            StartCoroutine(CaneSonar(collision.GetContact(0).point));
+        }
     }
 
     private void OnCollisionStay(Collision collision)
@@ -189,7 +196,7 @@ public class Cane : MonoBehaviour
             m_Controller.SetMotorSpeeds(m_VibrationPower, m_VibrationPower * 1.5f);
 
         /* Creating sonar if cane is on the ground */
-        if (m_HoldingCaneUpPower == 0f)
+        if (m_HoldingCaneUpPower == 0f && m_IsIdleSonarOn)
             StartCoroutine(CaneSonar(collision.GetContact(0).point));
     }
 
