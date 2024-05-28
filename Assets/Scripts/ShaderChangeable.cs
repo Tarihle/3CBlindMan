@@ -38,8 +38,6 @@ public class ShaderChangeable : MonoBehaviour
         if (m_Accumulator > 0f)
             m_Accumulator -= Time.deltaTime;
 
-        Debug.Log(m_Accumulator);
-
         if (m_CurrentMat == "Wireframe")
         {
             //Color newColor = Vector4.Lerp(Color.black, Color.red, m_Accumulator);

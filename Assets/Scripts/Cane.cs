@@ -71,7 +71,7 @@ public class Cane : MonoBehaviour
     [Tooltip("Acceleration curve of the wave")]
     private ParticleSystem.MinMaxCurve m_AnimationCurve;    /* Acceleration curve of the wave */
     [SerializeField]
-    [Range(0f, 1f)]
+    [Range(0.1f, 1f)]
     [Tooltip("Speed of the wave (as a percentage, 1 is 100%)")]
     private float m_WaveSpeed = 1f;                         /* Speed of the wave (as a percentage, 1 is 100%) */
     [SerializeField]
@@ -81,9 +81,13 @@ public class Cane : MonoBehaviour
     [Tooltip("Final size of the wave")]
     private float m_Scale = 10f;                            /* Final size of the wave */
     [SerializeField]
-    [Range(0f, 2f)]
+    [Range(0.1f, 2f)]
     [Tooltip("Time between each cane echo (in seconds)")]
     private float m_DeltaScanner = 1f;                      /* Time between each cane echo (in seconds) */
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    [Tooltip("Power of the collision wave, in relation to the player's speed")]
+    private float m_CollisionPowerFactor = 1f;                      /* Power of the collision wave, in relation to the player's speed */
 
     ////////////////////////////////////////////////////////////
 
@@ -168,12 +172,20 @@ public class Cane : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        float currentSpeed = m_CollisionPowerFactor;
+
         /* Entering colliding state */
         if (collision.gameObject.layer == 8)
         {
+            if (m_Controller != null)
+                currentSpeed *= m_Controller.leftStick.magnitude;
+            else
+                currentSpeed *= 1f;
+
             m_IsColliding = true;
 
-            StartCoroutine(CaneSonar(collision.GetContact(0).point));
+            StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 
+                (ushort)currentSpeed, currentSpeed * m_Scale, currentSpeed * m_Lifetime, 1f));
         }
     }
 
