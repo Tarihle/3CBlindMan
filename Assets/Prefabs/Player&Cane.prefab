@@ -60,7 +60,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 75
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -449,8 +449,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Height: 0.5
-  m_Distance: 0.7
+  m_Distance: 1
   m_Player: {fileID: 9039264541201678114}
+  m_IsIdleSonarOn: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_NumberWaves: 1
   m_AnimationCurve:
@@ -492,12 +493,13 @@ MonoBehaviour:
   m_Lifetime: 1
   m_Scale: 5
   m_DeltaScanner: 0.5
+  m_CollisionPowerFactor: 2
   m_VibrationPower: 0.15
   m_LiftUpSpeed: 40
-  m_LiftMaxAngle: 70
+  m_LiftMaxAngle: 90
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
-  m_FanSpeed: 5
+  m_FanSpeed: 10
 --- !u!114 &9039264541403583995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,6 +704,10 @@ PrefabInstance:
     - target: {fileID: 7331998109257966422, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: m_Name
       value: Particles
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331998109257966422, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7331998109257966423, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: m_RootOrder
