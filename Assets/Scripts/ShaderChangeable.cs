@@ -27,7 +27,8 @@ public class ShaderChangeable : MonoBehaviour
         m_Accumulator = 1f;
 
         GetComponent<Renderer>().material = m_WireframeMat;
-        GetComponent<Renderer>().material.SetColor("_WireframeColor", Color.red);
+        GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", Color.red);
+        GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Color.red);
 
         m_CurrentMat = "Wireframe";
     }
@@ -42,7 +43,8 @@ public class ShaderChangeable : MonoBehaviour
         {
             //Color newColor = Vector4.Lerp(Color.black, Color.red, m_Accumulator);
 
-            GetComponent<Renderer>().material.SetColor("_WireframeColor", Vector4.Lerp(Color.black, Color.red, m_Accumulator));
+            GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", Vector4.Lerp(Color.black, Color.red, m_Accumulator));
+            GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Vector4.Lerp(Color.black, Color.red, m_Accumulator));
         }
 
     }

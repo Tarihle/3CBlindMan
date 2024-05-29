@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: WireframeMat
+  m_Name: '[Deprecated]WireframeMat'
   m_Shader: {fileID: -6465566751694194690, guid: 762276b39536efc41997d945a638ee0d, type: 3}
   m_ValidKeywords: []
   m_InvalidKeywords: []
