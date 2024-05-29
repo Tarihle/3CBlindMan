@@ -74,11 +74,27 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - Boolean_D063E647: 1
+    - Boolean_EA7881E1: 1
     - Vector1_26F4CBEB: 30
+    - Vector1_7C536670: 0
     - Vector1_95DB6318: 0.02
+    - Vector1_B49E724D: 30
+    - Vector1_BBB27F28: 0.02
     - Vector1_C025754: 0.384
     - _AlphaClip: 0
     - _Blend: 0
@@ -93,6 +109,8 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _QueueControl: 0
+    - _QueueOffset: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -101,6 +119,8 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
+    - Color_38868272: {r: 0.1254902, g: 0.1882353, b: 1.568627, a: 1}
+    - Color_38CAF3C8: {r: 0.08726413, g: 0.34905657, b: 0.13583446, a: 0.7764706}
     - Color_3E685084: {r: 0.27799946, g: 0.66469234, b: 0.9989132, a: 1}
     - Color_5F7BDF02: {r: 0.09656461, g: 0.6603774, b: 0.1758817, a: 0.7764706}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
