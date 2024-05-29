@@ -22,7 +22,7 @@ public class ShaderChangeable : MonoBehaviour
         m_CurrentMat = "base";
     }
     
-    public void ChangeMat()
+    public void ChangetoWireframe()
     {
         m_Accumulator = 1f;
 
