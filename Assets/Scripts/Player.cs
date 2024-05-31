@@ -39,6 +39,8 @@ public class Player : MonoBehaviour
     private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
     private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
 
+    private bool m_GrabButtonToggle = false;
+
     // Direction getter
     public Vector3 GetDir()
     {
@@ -157,8 +159,13 @@ public class Player : MonoBehaviour
 
     private void GrabHandler()
     {
-        if (Input.GetKeyDown(KeyCode.G))
+        if (m_GrabButtonToggle)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.G) || (m_Controller != null && m_Controller.buttonSouth.isPressed))
         {
+            m_GrabButtonToggle = true;
+
             if (!m_IsGrabbing)
             {
                 GrabObject();
@@ -232,6 +239,11 @@ public class Player : MonoBehaviour
         m_IsCaneColliding = m_Cane.GetIsColliding();
 
         //////////Input handling
+
+        if (m_Controller != null && !m_Controller.buttonSouth.isPressed)
+            m_GrabButtonToggle = false;
+
+        //Debug.Log(m_GrabButtonToggle);
 
         GrabHandler();
 
