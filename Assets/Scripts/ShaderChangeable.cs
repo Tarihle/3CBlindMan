@@ -14,6 +14,8 @@ public class ShaderChangeable : MonoBehaviour
 
     private string m_CurrentMat;
 
+    private bool m_LockShader = false;
+
     private float m_Accumulator;
 
     // Start is called before the first frame update
@@ -21,9 +23,21 @@ public class ShaderChangeable : MonoBehaviour
     {
         m_CurrentMat = "base";
     }
-    
+
+    public void ChangetoBase()
+    {
+
+        GetComponent<Renderer>().material = m_BaseMat;
+
+        m_CurrentMat = "Base";
+        m_LockShader = false;
+    }
+
     public void ChangetoWireframe()
     {
+        if (m_LockShader)
+            return;
+
         m_Accumulator = 1f;
 
         GetComponent<Renderer>().material = m_WireframeMat;
@@ -31,6 +45,14 @@ public class ShaderChangeable : MonoBehaviour
         GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Color.red);
 
         m_CurrentMat = "Wireframe";
+    }
+
+    public void ChangetoFresnel()
+    {
+        GetComponent<Renderer>().material = m_FresnelMat;
+
+        m_CurrentMat = "Fresnel";
+        m_LockShader = true;
     }
 
     // Update is called once per frame

@@ -178,8 +178,8 @@ public class Player : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position, dir, out hit, m_GrabDistance, layerMask))
         {
-            Debug.DrawRay(transform.position, dir * hit.distance);
-            Debug.Log("Hit" + hit.collider.gameObject.name);
+            //Debug.DrawRay(transform.position, dir * hit.distance);
+            //Debug.Log("Hit" + hit.collider.gameObject.name);
             if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
             {
                 Debug.Log("Grabbing object");
@@ -187,6 +187,7 @@ public class Player : MonoBehaviour
                 m_GrabbedObject = hit.collider.gameObject;
                 m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
                 m_IsGrabbing = !m_IsGrabbing;
+                m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
             }
         }
         else
@@ -203,6 +204,7 @@ public class Player : MonoBehaviour
         if (m_GrabbedObject != null)
         {
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase();
             m_GrabbedObject = null;
             m_IsGrabbing = !m_IsGrabbing;
         }
@@ -212,7 +214,7 @@ public class Player : MonoBehaviour
     {
         if (m_GrabbedObject != null)
         {
-            Vector3 newPosition = transform.position + transform.forward * m_GrabDistance;
+            Vector3 newPosition = transform.position + m_Direction * m_GrabDistance;
             m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
         }
     }
