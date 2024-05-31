@@ -16,6 +16,10 @@ public class Player : MonoBehaviour
     [Range(0f, 2f)]
     [Tooltip("Time between each footstep (in seconds)")]
     private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    [Tooltip("Maximum distance to grab an object")]
+    private float m_GrabDistance = 3f;   /* Maximum distance to grab an object */
 
     ////////////////////////////////////////////////////////////
 
@@ -34,7 +38,6 @@ public class Player : MonoBehaviour
 
     private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
     private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
-    private float m_GrabDistance = 3f;          /* Maximum distance to grab an object */
 
     // Direction getter
     public Vector3 GetDir()
