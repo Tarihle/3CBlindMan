@@ -20,7 +20,10 @@ public class Player : MonoBehaviour
     [Range(0.1f, 10f)]
     [Tooltip("Maximum distance to grab an object")]
     private float m_GrabDistance = 3f;   /* Maximum distance to grab an object */
-
+    [SerializeField]
+    [Range(0.1f, 50f)]
+    [Tooltip("Force at which grabbed object are thrown")]
+    private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
     ////////////////////////////////////////////////////////////
 
     private bool m_IsFootstepPlaying = false;   /* Boolean to check if the footsteps are playing */
@@ -35,6 +38,7 @@ public class Player : MonoBehaviour
     private CameraController m_CameraController;/* Camera */
     private float m_YawAngle = 0f;              /* Horizontal angle to calculate player's direction */
     private Vector3 m_Direction = Vector3.zero; /* Player's direction */
+    private Vector3 m_CamDir = Vector3.zero;    /* Camera's direction */
 
     private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
     private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
@@ -175,18 +179,17 @@ public class Player : MonoBehaviour
                 ReleaseObject();
             }
         }
+
+        if (m_Controller == null)
+            m_GrabButtonToggle = false;
     }
 
     private void GrabObject()
     {
-        float pitch = m_CameraController.GetPitch() * Mathf.PI / 180;
-        Vector3 dir = m_Direction;
-        dir.y = Mathf.Sin(-pitch);
-        //Debug.Log(pitch + "\t" + Mathf.Sin(pitch) + "\t" + dir.y);
         int layerMask = 1 << 8; /* Ignores cane layer */
 
         RaycastHit hit;
-        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out hit, m_GrabDistance, layerMask))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, m_CamDir, out hit, m_GrabDistance, layerMask))
         {
             //Debug.DrawRay(transform.position, dir * hit.distance);
             //Debug.Log("Hit" + hit.collider.gameObject.name);
@@ -202,7 +205,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            Debug.DrawRay(transform.position + Vector3.up * 0.5f, dir * m_GrabDistance, Color.red);
+            Debug.DrawRay(transform.position + Vector3.up * 0.5f, m_CamDir * m_GrabDistance, Color.red);
             Debug.Log("Did not Hit");
         }
     }
@@ -224,8 +227,26 @@ public class Player : MonoBehaviour
     {
         if (m_GrabbedObject != null)
         {
-            Vector3 newPosition = transform.position + m_Direction * m_GrabDistance;
+            Vector3 newPosition = transform.position + Vector3.up * 0.5f + m_CamDir * m_GrabDistance;
             m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
+        }
+    }
+
+    private void ThrowHandler()
+    {
+        if (!m_IsGrabbing)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.X) && m_GrabbedObject != null)
+        {
+            Debug.Log("Throwing object");
+
+            m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            //m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase();
+            
+            m_GrabbedObject.GetComponent<Rigidbody>().AddForce(m_CamDir * m_ThrowingForce, ForceMode.Impulse);
+            m_GrabbedObject = null;
+            m_IsGrabbing = !m_IsGrabbing;
         }
     }
 
@@ -235,6 +256,9 @@ public class Player : MonoBehaviour
         Vector3 movement = Vector3.zero;
         m_YawAngle = m_CameraController.GetYaw() * Mathf.PI / 180;
         m_Direction = new Vector3(Mathf.Sin(m_YawAngle), 0f, Mathf.Cos(m_YawAngle)).normalized;
+        float pitch = m_CameraController.GetPitch() * Mathf.PI / 180;
+        m_CamDir = m_Direction;
+        m_CamDir.y = Mathf.Sin(-pitch);
 
         m_IsCaneColliding = m_Cane.GetIsColliding();
 
@@ -243,9 +267,8 @@ public class Player : MonoBehaviour
         if (m_Controller != null && !m_Controller.buttonSouth.isPressed)
             m_GrabButtonToggle = false;
 
-        //Debug.Log(m_GrabButtonToggle);
-
         GrabHandler();
+        ThrowHandler();
 
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
