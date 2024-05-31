@@ -179,7 +179,7 @@ public class Player : MonoBehaviour
         int layerMask = 1 << 8; /* Ignores cane layer */
 
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, dir, out hit, m_GrabDistance, layerMask))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out hit, m_GrabDistance, layerMask))
         {
             //Debug.DrawRay(transform.position, dir * hit.distance);
             //Debug.Log("Hit" + hit.collider.gameObject.name);
@@ -195,7 +195,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            Debug.DrawRay(transform.position, dir * m_GrabDistance, Color.red);
+            Debug.DrawRay(transform.position + Vector3.up * 0.5f, dir * m_GrabDistance, Color.red);
             Debug.Log("Did not Hit");
         }
     }
