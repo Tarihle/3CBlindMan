@@ -32,6 +32,10 @@ public class Player : MonoBehaviour
     private float m_YawAngle = 0f;              /* Horizontal angle to calculate player's direction */
     private Vector3 m_Direction = Vector3.zero; /* Player's direction */
 
+    private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
+    private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
+    private float m_GrabDistance = 3f;          /* Maximum distance to grab an object */
+
     // Direction getter
     public Vector3 GetDir()
     {
@@ -148,6 +152,70 @@ public class Player : MonoBehaviour
         return movement;
     }
 
+    private void GrabHandler()
+    {
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            if (!m_IsGrabbing)
+            {
+                GrabObject();
+            }
+            else
+            {
+                ReleaseObject();
+            }
+        }
+    }
+
+    private void GrabObject()
+    {
+        float pitch = m_CameraController.GetPitch() * Mathf.PI / 180;
+        Vector3 dir = m_Direction;
+        dir.y = Mathf.Sin(-pitch);
+        //Debug.Log(pitch + "\t" + Mathf.Sin(pitch) + "\t" + dir.y);
+        int layerMask = 1 << 8; /* Ignores cane layer */
+
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, dir, out hit, m_GrabDistance, layerMask))
+        {
+            Debug.DrawRay(transform.position, dir * hit.distance);
+            Debug.Log("Hit" + hit.collider.gameObject.name);
+            if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
+            {
+                Debug.Log("Grabbing object");
+
+                m_GrabbedObject = hit.collider.gameObject;
+                m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
+                m_IsGrabbing = !m_IsGrabbing;
+            }
+        }
+        else
+        {
+            Debug.DrawRay(transform.position, dir * m_GrabDistance, Color.red);
+            Debug.Log("Did not Hit");
+        }
+    }
+
+    private void ReleaseObject()
+    {
+        Debug.Log("Releasing object");
+
+        if (m_GrabbedObject != null)
+        {
+            m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            m_GrabbedObject = null;
+            m_IsGrabbing = !m_IsGrabbing;
+        }
+    }
+
+    private void UpdateGrabbedObjectPosition()
+    {
+        if (m_GrabbedObject != null)
+        {
+            Vector3 newPosition = transform.position + transform.forward * m_GrabDistance;
+            m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
+        }
+    }
 
     // Update is called once per frame
     void Update()
@@ -159,7 +227,9 @@ public class Player : MonoBehaviour
         m_IsCaneColliding = m_Cane.GetIsColliding();
 
         //////////Input handling
-        
+
+        GrabHandler();
+
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
             movement += KeyboardHandler();
@@ -170,5 +240,10 @@ public class Player : MonoBehaviour
 
         /* Moves the player */
         transform.Translate(movement * Time.deltaTime);
+
+        if (m_IsGrabbing)
+        {
+            UpdateGrabbedObjectPosition();
+        }
     }
 }

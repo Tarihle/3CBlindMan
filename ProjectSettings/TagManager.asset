@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 2
   tags:
   - ShaderChangeable
+  - Grabbable
   layers:
   - Default
   - TransparentFX

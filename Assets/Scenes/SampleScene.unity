@@ -306,9 +306,9 @@ GameObject:
   - component: {fileID: 340910352}
   - component: {fileID: 340910351}
   - component: {fileID: 340910357}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GrabbableObject
-  m_TagString: Untagged
+  m_TagString: Grabbable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -697,7 +697,6 @@ GameObject:
   - component: {fileID: 1588641024}
   - component: {fileID: 1588641023}
   - component: {fileID: 1588641022}
-  - component: {fileID: 1588641021}
   - component: {fileID: 1588641020}
   m_Layer: 8
   m_Name: ShaderChangeableObject
@@ -721,18 +720,6 @@ MonoBehaviour:
   m_BaseMat: {fileID: 2100000, guid: 0b1b1859016df2d4c90909626441ade0, type: 2}
   m_WireframeMat: {fileID: 2100000, guid: f844c727d6c0d0f4fb64859e1d5a4a4f, type: 2}
   m_FresnelMat: {fileID: 2100000, guid: 115a597635a79f4459cfc1bde68f1b65, type: 2}
---- !u!114 &1588641021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1588641019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40db9c0dc19eac74a80b652e67cf9b6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!65 &1588641022
 BoxCollider:
   m_ObjectHideFlags: 0

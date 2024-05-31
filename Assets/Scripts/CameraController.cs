@@ -25,6 +25,17 @@ public class CameraController : Singleton<CameraController>
     {
         return m_Yaw;
     }
+    public float GetPitch()
+    {
+        return m_Pitch;
+    }
+
+    private UnityEngine.Vector3 m_Direction;
+
+    public UnityEngine.Vector3 GetDirection()
+    {
+        return m_Direction;
+    }
 
     UnityEngine.Vector3 m_OldMousePos;
     UnityEngine.Vector3 m_MousePos;
@@ -96,5 +107,10 @@ public class CameraController : Singleton<CameraController>
         }
         
         transform.eulerAngles = new UnityEngine.Vector3(m_Pitch, m_Yaw, 0f);
+
+        //m_Direction = new UnityEngine.Vector3(
+        //    Mathf.Sin(m_Yaw),
+        //    0f,
+        //    Mathf.Cos(m_Yaw));
     }
 }
