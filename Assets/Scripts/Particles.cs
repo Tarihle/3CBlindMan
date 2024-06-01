@@ -6,32 +6,41 @@ public class Particles : MonoBehaviour
 {
     [Header("Object Settings")]
     [SerializeField]
-    private Vector3 m_Scale = Vector3.one;
+    [Tooltip ("Size of the Particle Sytem object/How far away will the particle be generated")]
+    private Vector3 m_Scale = Vector3.one;  /* Size of the Particle Sytem object/How far away will the particle be generated */
     [SerializeField]
-    private float m_Distance = 1f;
+    [Tooltip("Distance from the Particle System to render the particles")]
+    private float m_Distance = 1f;          /* Distance from the Particle System to render the particles */
 
     [Header("Particles Settings")]
-    [SerializeField] 
-    private Color m_Color = Color.white;
-    
-    private ParticleSystem m_ParticleSystem;
-    private SphereCollider m_RenderSphere;
+    [SerializeField]
+    [Tooltip("Color of the particles")]
+    private Color m_Color = Color.white;    /* Color of the particles */
+    [SerializeField]
+    [Range(0f, 0.2f)]
+    [Tooltip("Size of individual particles")]
+    private float m_ParticleSize = 0.05f;   /* Size of individual particles */
+
+    private ParticleSystem m_ParticleSystem;/* Particle System */
+    private SphereCollider m_RenderSphere;  /* Sphere of radius m_Distance where the partciles are rendered */
 
 
     // Start is called before the first frame update
     void Start()
     {
+        /* Fetching components */
         m_RenderSphere = GetComponent<SphereCollider>();
-
-        m_RenderSphere.radius = m_Distance;
-
         m_ParticleSystem = GetComponentInChildren<ParticleSystem>();
+
+        /* Setting variables */
+        m_RenderSphere.radius = m_Distance;
 
         var SystemShape = m_ParticleSystem.shape;
         SystemShape.scale = m_Scale;
 
         var SystemMain = m_ParticleSystem.main;
         SystemMain.startColor = m_Color;
+        SystemMain.startSize = m_ParticleSize;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -41,7 +50,6 @@ public class Particles : MonoBehaviour
 
         var SystemEmissions = m_ParticleSystem.emission;
         SystemEmissions.enabled = true;
-        Debug.Log("Triggered");
     }
 
     private void OnTriggerExit(Collider other)
@@ -51,7 +59,6 @@ public class Particles : MonoBehaviour
 
         var SystemEmissions = m_ParticleSystem.emission;
         SystemEmissions.enabled = false;
-        Debug.Log("Untriggered");
     }
 
     // Update is called once per frame

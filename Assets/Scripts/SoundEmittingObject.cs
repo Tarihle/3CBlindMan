@@ -38,6 +38,7 @@ public class SoundEmittingObject : MonoBehaviour
 
     private bool m_IsPlaying = false;
 
+    ////////////////////////////////////////////////////////////
 
     // Start is called before the first frame update
     void Start()
@@ -75,10 +76,10 @@ public class SoundEmittingObject : MonoBehaviour
 
     }
 
-    private void OnParticleCollision(GameObject other)
-    {
-        //Debug.Log("Super Collision");
-    }
+    //private void OnParticleCollision(GameObject other)
+    //{
+    //    Debug.Log("Super Collision");
+    //}
 
     // Update is called once per frame
     void Update()
