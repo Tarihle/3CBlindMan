@@ -1068,6 +1068,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 9039264540394504231, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_SwingSpeed
       value: 50

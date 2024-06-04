@@ -266,6 +266,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Speed: 3.5
   m_DeltaFootstep: 1
+  m_GrabDistance: 3
+  m_ThrowingForce: 10
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_NumberWaves: 0
   m_AnimationCurve:
@@ -494,12 +496,15 @@ MonoBehaviour:
   m_Scale: 5
   m_DeltaScanner: 0.5
   m_CollisionPowerFactor: 2
+  m_CollisionWaveSpeed: 1
   m_VibrationPower: 0.15
   m_LiftUpSpeed: 40
   m_LiftMaxAngle: 90
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
-  m_FanSpeed: 10
+  m_RattleSpeed: 10
+  m_SwingSpeed: 20
+  m_ConstYawLimit: 45
 --- !u!114 &9039264541403583995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -591,7 +596,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7331998109136144667, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: ShapeModule.type
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7331998109136144667, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: ShapeModule.m_Scale.x
@@ -707,7 +712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7331998109257966422, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7331998109257966423, guid: 67c0fa2a70782264bac975b5f8437375, type: 3}
       propertyPath: m_RootOrder
