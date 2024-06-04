@@ -167,7 +167,7 @@ public class Player : MonoBehaviour
         if (m_GrabButtonToggle)
             return;
 
-        if (Input.GetKeyDown(KeyCode.G) || (m_Controller != null && m_Controller.buttonSouth.isPressed))
+        if (Input.GetKeyDown(KeyCode.G) || (m_Controller != null && (m_Controller.buttonSouth.isPressed || m_Controller.buttonEast.isPressed)))
         {
             m_GrabButtonToggle = true;
 
@@ -238,7 +238,8 @@ public class Player : MonoBehaviour
         if (!m_IsGrabbing)
             return;
 
-        if (Input.GetKeyDown(KeyCode.X) && m_GrabbedObject != null)
+        if ((Input.GetKeyDown(KeyCode.X) || m_Controller != null && (m_Controller.rightShoulder.isPressed || m_Controller.leftShoulder.isPressed))
+        && m_GrabbedObject != null)
         {
             Debug.Log("Throwing object");
 

@@ -243,7 +243,7 @@ public class Cane : MonoBehaviour
         float accumulator = 0f;
 
         /* Holds cane up */
-        if (Input.GetKey(KeyCode.T) || (m_Controller != null && m_Controller.buttonNorth.isPressed))
+        if (Input.GetKey(KeyCode.T) || (m_Controller != null && (m_Controller.buttonNorth.isPressed || m_Controller.buttonWest.isPressed)))
         {
             if (m_ArmAngle < m_LiftMaxAngle)
             {
