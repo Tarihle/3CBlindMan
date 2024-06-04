@@ -28,8 +28,7 @@ public class Cane : MonoBehaviour
     private float m_ConstArmAngle = 0f;         /* Const/Base angle between the cane and the character (in degrees) */
     private float m_ArmAngle = 0f;              /* Angle between the cane and the character (in degrees) */
     private float m_YawAngle = 0f;              /* Added yaw angle for swing and rattling of the cane (in degrees) */
-    private float m_CurrentYawLimit = 5f;      /* Current yaw angle limit */
-    private const float m_ConstYawLimit = 45f;  /* Final yaw angle limit */
+    private float m_CurrentYawLimit = 5f;       /* Current yaw angle limit */
 
     private float m_Size = 0f;                  /* Size of the cane (in meters) */
 
@@ -48,6 +47,8 @@ public class Cane : MonoBehaviour
     private float m_HoldingCaneUpPower = 0f;    /* Boolean to check if the cane is currently up or on the floor */
 
     private bool m_SlamOn = false;              /* Boolean to check if the next sonar is a slam or not */
+
+    private float m_BaseRattleSpeed = 0f;
 
     private bool m_SwingDirection = false;       /* Boolean to check the direction of the swing (false = outwards, true = inwards) */
     
@@ -97,29 +98,37 @@ public class Cane : MonoBehaviour
 
     [Header("Cane Features Settings")]
     [SerializeField]
-    [Tooltip("Vibration power when colliding with an object")]
     [Range(0f, 1f)]
+    [Tooltip("Vibration power when colliding with an object")]
     private float m_VibrationPower = 0.5f;  /* Vibration power when colliding with an object */
     [SerializeField]
-    [Tooltip("Speed of the action of lifting the cane up")]
     [Range(1f, 50f)]
+    [Tooltip("Speed of the action of lifting the cane up")]
     private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
     [SerializeField]
-    [Tooltip("Maximum angle possible when lifting the cane")]
     [Range(1f, 180f)]
+    [Tooltip("Maximum angle possible when lifting the cane")]
     private float m_LiftMaxAngle = 90f;     /* Maximum angle possible when lifting the cane */
     [SerializeField]
-    [Tooltip("Speed of the action of lifting the cane up")]
     [Range(1f, 10f)]
+    [Tooltip("Speed of the action of lifting the cane up")]
     private float m_SlamSpeed = 5f;         /* Speed of the action of slamming the cane on the ground */
     [SerializeField]
-    [Tooltip("Power of the slam in relation to the angle the cane is held at")]
     [Range(0.1f, 1f)]
+    [Tooltip("Power of the slam in relation to the angle the cane is held at")]
     private float m_SlamPowerFactor = 0.5f; /* Power of the slam in relation to the angle the cane is held at */
     [SerializeField]
-    [Tooltip("Speed of the action of lifting the cane up")]
-    [Range(1f, 10f)]
-    private float m_FanSpeed = 5f;          /* Speed of the action of fanning the cane */
+    [Range(1f, 20f)]
+    [Tooltip("Speed of the action of fanning the cane")]
+    private float m_RattleSpeed = 10f;          /* Speed of the action of fanning the cane */
+    [SerializeField]
+    [Range(1f, 50f)]
+    [Tooltip("Speed of the action of swing the cane left or right")]
+    private float m_SwingSpeed = 20f;          /* Speed of the action of swing the cane left or right */
+    [SerializeField]
+    [Range(10f, 90f)]
+    [Tooltip("Rattle/Swing angle limit")]
+    private float m_ConstYawLimit = 45f;  /* Rattle/Swing angle limit */
 
     // Start is called before the first frame update
     void Start()
@@ -138,6 +147,7 @@ public class Cane : MonoBehaviour
         m_ArmAngle = m_ConstArmAngle;
         m_ConstVerticalOffset = m_Player.transform.position.y - m_Size;
         m_VerticalOffset = m_ConstVerticalOffset;
+        m_BaseRattleSpeed = m_RattleSpeed;
 
         /* Setting the cane's transformation matrix */
         transform.localPosition = new Vector3(0f, m_Height, 1f);
@@ -182,7 +192,7 @@ public class Cane : MonoBehaviour
         if (collision.gameObject.layer == 8)
         {
             if (m_Controller != null)
-                currentSpeed *= m_Controller.leftStick.magnitude;
+                currentSpeed *= (m_Controller.leftStick.magnitude != 0 ? m_Controller.leftStick.magnitude : 1f);
             else
                 currentSpeed *= 1f;
 
@@ -271,18 +281,15 @@ public class Cane : MonoBehaviour
         float accumulator = 0f;
 
         /* Rattle */
-        if (Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q) && !m_IsColliding)
-        {
-            yield break;
-        }
-        /* Swing left */
-        else if ((Input.GetKey(KeyCode.Q) || (m_Controller != null && m_Controller.leftTrigger.isPressed)) && !m_IsColliding)
+        if ((Input.GetKey(KeyCode.E) && Input.GetKey(KeyCode.Q) 
+        || (m_Controller != null && m_Controller.leftTrigger.isPressed && m_Controller.rightTrigger.isPressed)) 
+        && !m_IsColliding)
         {
             /* Changes swing direction */
             if (m_YawAngle < (-m_CurrentYawLimit > -m_ConstYawLimit ? -m_CurrentYawLimit : -m_ConstYawLimit)
-            || m_YawAngle > 0f)
+            || m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit))
             {
-                switch(m_SwingDirection)
+                switch (m_SwingDirection)
                 {
                     case false:
                         /* Security set (avoiding multiple iterations of the following "if" statement) */
@@ -291,13 +298,13 @@ public class Cane : MonoBehaviour
                         if (-m_CurrentYawLimit > -m_ConstYawLimit)
                         {
                             m_CurrentYawLimit += 5f;
-                            m_FanSpeed += 5f;
+                            m_RattleSpeed += 5f;
                         }
 
                         break;
                     case true:
                         /* Security set (avoiding multiple iterations of the previous "if" statement) */
-                        m_YawAngle = 0f;
+                        m_YawAngle = m_CurrentYawLimit;
 
                         break;
                 }
@@ -305,54 +312,36 @@ public class Cane : MonoBehaviour
                 m_SwingDirection = !m_SwingDirection;
             }
 
-            m_YawAngle += m_FanSpeed * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+            m_YawAngle += m_RattleSpeed * Time.deltaTime * (m_SwingDirection ? 1 : -1);
             /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
             /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
-            m_HorizontalOffset -= (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+            m_HorizontalOffset -= (0.01234f * m_RattleSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+
+            yield break;
+        }
+        /* Swing left */
+        else if ((Input.GetKey(KeyCode.Q) || (m_Controller != null && m_Controller.leftTrigger.isPressed)) && !m_IsColliding &&
+            m_YawAngle > -m_ConstYawLimit)
+        {
+            m_YawAngle -= m_SwingSpeed * Time.deltaTime;
+            /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
+            /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
+            m_HorizontalOffset += (0.01234f * m_SwingSpeed) / (m_Size * 0.5f) * Time.deltaTime;
 
             yield break;
         }
         /* Swing right */
-        else if ((Input.GetKey(KeyCode.E) || (m_Controller != null && m_Controller.rightTrigger.isPressed)) && !m_IsColliding)
+        else if ((Input.GetKey(KeyCode.E) || (m_Controller != null && m_Controller.rightTrigger.isPressed)) && !m_IsColliding &&
+            m_YawAngle < m_ConstYawLimit)
         {
-            /* Changes swing direction */
-            if (m_YawAngle > (m_CurrentYawLimit < m_ConstYawLimit ? m_CurrentYawLimit : m_ConstYawLimit)
-            || m_YawAngle < 0f)
-            {
-                switch (m_SwingDirection)
-                {
-                    case false:
-                        /* Security set (avoiding multiple iterations of the following "if" statement) */
-                        m_YawAngle = m_CurrentYawLimit;
-
-                        if (m_CurrentYawLimit < m_ConstYawLimit)
-                        {
-                            m_CurrentYawLimit += 5f;
-                            m_FanSpeed += 5f;
-                        }
-
-                        break;
-                    case true:
-                        /* Security set (avoiding multiple iterations of the previous "if" statement) */
-                        m_YawAngle = 0f;
-
-                        break;
-                }
-
-                m_SwingDirection = !m_SwingDirection;
-            }
-
-            m_YawAngle -= m_FanSpeed * Time.deltaTime  * (m_SwingDirection ? 1 : -1);
+            m_YawAngle += m_SwingSpeed * Time.deltaTime;
             /* 0.01234 is the difference of cosines between 2 consecutive angles i.e. cos(45) - cos(46) = 0.01234 */
             /* Dividing by half of the cane's size because the transformation matrix is relative to the center of the cane */
-            m_HorizontalOffset += (0.01234f * m_FanSpeed) / (m_Size * 0.5f) * Time.deltaTime * (m_SwingDirection ? 1 : -1);
+            m_HorizontalOffset -= (0.01234f * m_SwingSpeed) / (m_Size * 0.5f) * Time.deltaTime;
 
             yield break;
         }
-        else if (m_IsColliding
-             || ((!Input.GetKey(KeyCode.E) && !Input.GetKey(KeyCode.Q))
-             || m_Controller != null && !m_Controller.rightTrigger.isPressed && !m_Controller.rightTrigger.isPressed)
-             && m_YawAngle != 0)
+        else if (m_YawAngle != 0)
         {
             /* Lerps back to default position */
             while (accumulator < 1f)
@@ -367,7 +356,7 @@ public class Cane : MonoBehaviour
 
             m_YawAngle = 0f;
             m_HorizontalOffset = -0.15f;
-            m_FanSpeed = 5f;
+            m_RattleSpeed = m_BaseRattleSpeed;
             m_CurrentYawLimit = 5f;
         }
     }
