@@ -16,8 +16,8 @@ public class ScanTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == 8 && other.gameObject.CompareTag("ShaderChangeable"))
-            other.gameObject.GetComponent<ShaderChangeable>().ChangeMat();
+        if (other.gameObject.layer == 8 && (other.gameObject.CompareTag("ShaderChangeable") || other.gameObject.CompareTag("Grabbable")))
+            other.gameObject.GetComponent<ShaderChangeable>().ChangetoWireframe();
     }
 
     // Update is called once per frame

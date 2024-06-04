@@ -32,6 +32,9 @@ public class ControllerManager : Singleton<ControllerManager>
             m_Controller = DS4Custom.GetController();
             Debug.Log("Using: Dual Shock 4");
         }
+
+        //if (m_Controller == null)
+        //    Cursor.lockState = CursorLockMode.Locked;
     }
 
     // Update is called once per frame
