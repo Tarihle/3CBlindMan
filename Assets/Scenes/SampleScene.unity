@@ -605,6 +605,7 @@ GameObject:
   - component: {fileID: 1588641023}
   - component: {fileID: 1588641022}
   - component: {fileID: 1588641020}
+  - component: {fileID: 1588641026}
   m_Layer: 8
   m_Name: ShaderChangeableObject
   m_TagString: ShaderChangeable
@@ -627,6 +628,15 @@ MonoBehaviour:
   m_BaseMat: {fileID: 2100000, guid: 0b1b1859016df2d4c90909626441ade0, type: 2}
   m_WireframeMat: {fileID: 2100000, guid: f844c727d6c0d0f4fb64859e1d5a4a4f, type: 2}
   m_FresnelMat: {fileID: 2100000, guid: 115a597635a79f4459cfc1bde68f1b65, type: 2}
+  OnChangetoWireframe:
+    m_PersistentCalls:
+      m_Calls: []
+  OnChangetoFresnel:
+    m_PersistentCalls:
+      m_Calls: []
+  OnChangetoBase:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1588641022
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -705,6 +715,20 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1588641026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588641019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404c50016e7eb464fb51be95b9498f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AudioClips: []
+  m_RandomMode: 0
 --- !u!1001 &1695120328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1030,6 +1054,10 @@ PrefabInstance:
     - target: {fileID: 3414553250543941618, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
       propertyPath: m_Name
       value: GrabbableObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 3414553250543941618, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}

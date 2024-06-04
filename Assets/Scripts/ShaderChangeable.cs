@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ShaderChangeable : MonoBehaviour
 {
@@ -18,6 +19,13 @@ public class ShaderChangeable : MonoBehaviour
 
     private float m_Accumulator;
 
+    ////////////////////////////////////////////////////////////
+
+    [Header("Events")]
+    public UnityEvent OnChangetoWireframe;
+    public UnityEvent OnChangetoFresnel;
+    public UnityEvent OnChangetoBase;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +39,8 @@ public class ShaderChangeable : MonoBehaviour
 
         m_CurrentMat = "Base";
         m_LockShader = false;
+
+        OnChangetoBase.Invoke();
     }
 
     public void ChangetoWireframe()
@@ -45,6 +55,8 @@ public class ShaderChangeable : MonoBehaviour
         GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Color.red);
 
         m_CurrentMat = "Wireframe";
+
+        OnChangetoWireframe.Invoke();
     }
 
     public void ChangetoFresnel()
@@ -53,6 +65,8 @@ public class ShaderChangeable : MonoBehaviour
 
         m_CurrentMat = "Fresnel";
         m_LockShader = true;
+
+        OnChangetoFresnel.Invoke();
     }
 
     // Update is called once per frame

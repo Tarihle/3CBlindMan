@@ -24,6 +24,7 @@ public class Player : MonoBehaviour
     [Range(0.1f, 50f)]
     [Tooltip("Force at which grabbed object are thrown")]
     private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
+
     ////////////////////////////////////////////////////////////
 
     private bool m_IsFootstepPlaying = false;   /* Boolean to check if the footsteps are playing */
