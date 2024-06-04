@@ -59,35 +59,39 @@ public class Cane : MonoBehaviour
 
     ////////////////////////////////////////////////////////////
 
-    private Scanner m_Scanner;                              /* Scanner script */
+    private Scanner m_Scanner;                          /* Scanner script */
     [Header("Rolling Scanner Settings")]
     [SerializeField]
     [Tooltip("Color of the wave")]
-    private Color m_Color = Color.white;                    /* Color of the wave */
+    private Color m_Color = Color.white;                /* Color of the wave */
     [SerializeField]
     [Tooltip("Number of waves to generate when the cane is rolling")]
-    private ushort m_NumberWaves = 3;                       /* Number of waves to generate when the cane is rolling */
+    private ushort m_NumberWaves = 3;                   /* Number of waves to generate when the cane is rolling */
     [SerializeField]
     [Tooltip("Acceleration curve of the wave")]
-    private ParticleSystem.MinMaxCurve m_AnimationCurve;    /* Acceleration curve of the wave */
+    private ParticleSystem.MinMaxCurve m_AnimationCurve;/* Acceleration curve of the wave */
     [SerializeField]
     [Range(0.1f, 1f)]
     [Tooltip("Speed of the wave (as a percentage, 1 is 100%)")]
-    private float m_WaveSpeed = 1f;                         /* Speed of the wave (as a percentage, 1 is 100%) */
+    private float m_WaveSpeed = 1f;                     /* Speed of the wave (as a percentage, 1 is 100%) */
     [SerializeField]
     [Tooltip("Time the wave is visible (in seconds)")]
-    private float m_Lifetime = 1f;                          /* Time the wave is visible (in seconds) */
+    private float m_Lifetime = 1f;                      /* Time the wave is visible (in seconds) */
     [SerializeField]
     [Tooltip("Final size of the wave")]
-    private float m_Scale = 10f;                            /* Final size of the wave */
+    private float m_Scale = 10f;                        /* Final size of the wave */
     [SerializeField]
     [Range(0.1f, 2f)]
     [Tooltip("Time between each cane echo (in seconds)")]
-    private float m_DeltaScanner = 1f;                      /* Time between each cane echo (in seconds) */
+    private float m_DeltaScanner = 1f;                  /* Time between each cane echo (in seconds) */
     [SerializeField]
     [Range(0.1f, 10f)]
     [Tooltip("Power of the collision wave, in relation to the player's speed")]
-    private float m_CollisionPowerFactor = 1f;                      /* Power of the collision wave, in relation to the player's speed */
+    private float m_CollisionPowerFactor = 1f;          /* Power of the collision wave, in relation to the player's speed */
+    [SerializeField]
+    [Range(0.1f, 1f)]
+    [Tooltip("Speed of the wave created when colliding with something (as a percentage, 1 is 100%)")]
+    private float m_CollisionWaveSpeed = 1f;            /* Speed of the wave created when colliding with something (as a percentage, 1 is 100%) */
 
     ////////////////////////////////////////////////////////////
 
@@ -185,7 +189,7 @@ public class Cane : MonoBehaviour
             m_IsColliding = true;
 
             StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point, 
-                (ushort)currentSpeed, currentSpeed * m_Scale, currentSpeed * m_Lifetime, 1f));
+                (ushort)currentSpeed, currentSpeed * m_Scale, currentSpeed * m_Lifetime, m_CollisionWaveSpeed));
         }
     }
 
