@@ -8,7 +8,7 @@ public class TruckMovement : MonoBehaviour
     public float truckSpeed = 1f;
     public float delayStartTruck;
     private bool startMoving = false;
-    private float respawnThreshold = 0.1f;
+    private float respawnThreshold = 1f;
 
     // Start is called before the first frame update
     void Start()
@@ -33,10 +33,13 @@ public class TruckMovement : MonoBehaviour
 
         Vector3 direction = endPoint.position - transform.position;
 
-        direction = direction.normalized * truckSpeed * Time.fixedDeltaTime;
+        Debug.Log("Your Position : " + transform.position + "  Direction : " + direction);
 
-        transform.position = direction;
+        direction = Time.fixedDeltaTime * truckSpeed * direction.normalized;
 
+        Debug.Log("Direction aim : " + direction + "   Direction Difference" + Vector3.Distance(transform.position,direction));
+
+        transform.position += direction;
     }
 
     private void Rotate()
@@ -47,5 +50,12 @@ public class TruckMovement : MonoBehaviour
     private void StartMovement()
     {
         startMoving = true;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawSphere(endPoint.position, respawnThreshold);
     }
 }
