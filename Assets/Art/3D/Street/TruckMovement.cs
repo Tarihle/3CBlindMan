@@ -1,61 +1,43 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TruckMovement : MonoBehaviour
 {
-    public Transform startPoint, endPoint;
+    public Transform startPoint;
+    public Transform endPoint;
     public float truckSpeed = 1f;
     public float delayStartTruck;
     private bool startMoving = false;
     private float respawnThreshold = 1f;
 
-    // Start is called before the first frame update
     void Start()
     {
         transform.position = startPoint.position;
-
         Invoke(nameof(StartMovement), delayStartTruck);
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
-        if (!startMoving) return;
+        if (!startMoving)
+            return;
 
         Move();
-        Rotate();
     }
 
     private void Move()
     {
-        if (Vector3.Distance(transform.position, endPoint.position) < respawnThreshold) transform.position = startPoint.position;
+        Vector3 direction = (endPoint.position - startPoint.position).normalized;
+        transform.position += direction * Time.fixedDeltaTime * truckSpeed;
 
-        Vector3 direction = endPoint.position - transform.position;
-
-        Debug.Log("Your Position : " + transform.position + "  Direction : " + direction);
-
-        direction = Time.fixedDeltaTime * truckSpeed * direction.normalized;
-
-        Debug.Log("Direction aim : " + direction + "   Direction Difference" + Vector3.Distance(transform.position,direction));
-
-        transform.position += direction;
-    }
-
-    private void Rotate()
-    {
-        transform.LookAt(endPoint);
+        // Check if the truck has reached the end point
+        if (Vector3.Distance(transform.position, endPoint.position) < respawnThreshold)
+        {
+            // Respawn the truck back at the start point
+            transform.position = startPoint.position;
+        }
     }
 
     private void StartMovement()
     {
         startMoving = true;
-    }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-
-        Gizmos.DrawSphere(endPoint.position, respawnThreshold);
     }
 }
