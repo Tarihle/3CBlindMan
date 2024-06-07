@@ -6,6 +6,7 @@ TagManager:
   tags:
   - ShaderChangeable
   - Grabbable
+  - TrafficAudio
   layers:
   - Default
   - TransparentFX
