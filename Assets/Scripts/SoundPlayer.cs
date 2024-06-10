@@ -18,17 +18,23 @@ public class SoundPlayer : MonoBehaviour
     [SerializeField]
     private AudioClip[] m_AudioClips;
 
-    [Header("SFXs Container")]
+    [Header("SFXs PlayMode")]
     [SerializeField]
     private PLAYMODE m_RandomMode;
 
     private AudioSource m_MainSource;
+
+    [Header("Volume")]
+    [SerializeField]
+    [Range(0f, 1f)]
+    private float m_Volume = 1f;
 
 
     // Start is called before the first frame update
     void Start()
     {
         m_MainSource = gameObject.AddComponent<AudioSource>();
+        m_MainSource.volume = m_Volume;
     }
 
     public void PlaySound()
