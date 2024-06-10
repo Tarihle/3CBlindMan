@@ -1365,6 +1365,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9039264541201678125, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_DeltaFootstep
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_SwingSpeed
       value: 50
