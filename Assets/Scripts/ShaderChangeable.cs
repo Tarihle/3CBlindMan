@@ -37,15 +37,35 @@ public class ShaderChangeable : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        m_CurrentMat = "base";
+        m_CurrentMat = "Base";
     }
 
-    public void ChangetoBase()
+    public IEnumerator ChangetoBase()
     {
+        if (m_CurrentMat == "Fresnel")
+        {
+            float fadeAcc = 0f;
+            while (fadeAcc < 1f)
+            {
+                m_CurrentMat = "Base";
+
+                if (m_CurrentMat != "Base")
+                    yield break;
+
+                fadeAcc += Time.deltaTime / m_FadingOutTime;
+
+                GetComponent<Renderer>().material.SetColor("_FresnelColor",
+                    Vector4.Lerp(Color.white, Color.black, fadeAcc));
+                yield return null;
+            }
+        }
+        else
+        {
+            m_CurrentMat = "Base";
+        }
 
         GetComponent<Renderer>().material = m_BaseMat;
 
-        m_CurrentMat = "Base";
         m_LockShader = false;
 
         OnChangetoBase.Invoke();
@@ -57,6 +77,7 @@ public class ShaderChangeable : MonoBehaviour
             yield break;
 
         m_LockShader = true;
+        m_CurrentMat = "Wireframe";
 
         GetComponent<Renderer>().material = m_WireframeMat;
 
@@ -64,6 +85,8 @@ public class ShaderChangeable : MonoBehaviour
 
         while(fadeinAcc < 1f)
         {
+            if (m_CurrentMat != "Wireframe")
+                yield break;
             fadeinAcc += Time.deltaTime / m_FadingInTime;
 
             GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", 
@@ -74,7 +97,6 @@ public class ShaderChangeable : MonoBehaviour
         }
 
         m_Accumulator = 1f;
-        m_CurrentMat = "Wireframe";
         OnChangetoWireframe.Invoke();
         m_LockShader = false;
     }
