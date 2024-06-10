@@ -536,13 +536,13 @@ GameObject:
   - component: {fileID: 505072513}
   - component: {fileID: 505072518}
   - component: {fileID: 505072517}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ToEmitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &505072513
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1035,7 +1035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 123706831222844129, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 123706831222844134, guid: 8ec0192208ce7fb4d82893ba8b3a1998, type: 3}
       propertyPath: m_RootOrder
@@ -1350,7 +1350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414553250543941618, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
