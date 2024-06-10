@@ -109,7 +109,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089
       m_SerializableObject: 0.01
     min: 0
-    max: 0.1
+    max: 0.52
     enumValues: []
     descendantCount: 0
   - name: Octaves
@@ -4557,7 +4557,7 @@ MonoBehaviour:
     m_Type:
       m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
         PublicKeyToken=b77a5c561934e089
-    m_SerializableObject: 0.1
+    m_SerializableObject: 0.52
   m_IsOutput: 0
   m_EnumValues: []
   m_ValueFilter: 1
@@ -4703,7 +4703,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
   m_UIPosition: {x: 0, y: 0}
-  m_UICollapsed: 1
+  m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
   m_OutputSlots:
