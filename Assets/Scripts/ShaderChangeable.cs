@@ -14,7 +14,10 @@ public class ShaderChangeable : MonoBehaviour
     private Material m_FresnelMat;
     [SerializeField]
     [Range(0.1f, 10f)]
-    private float m_FadingTime = 1f;
+    private float m_FadingInTime = 1f;
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    private float m_FadingOutTime = 1f;
     [SerializeField]
     private Color m_WireframeColor = Color.red;
 
@@ -48,20 +51,32 @@ public class ShaderChangeable : MonoBehaviour
         OnChangetoBase.Invoke();
     }
 
-    public void ChangetoWireframe()
+    public IEnumerator ChangetoWireframe()
     {
         if (m_LockShader)
-            return;
+            yield break;
 
-        m_Accumulator = 1f;
+        m_LockShader = true;
 
         GetComponent<Renderer>().material = m_WireframeMat;
-        GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", m_WireframeColor);
-        GetComponent<Renderer>().material.SetColor("_WireframeBackColour", m_WireframeColor);
 
+        float fadeinAcc = 0f;
+
+        while(fadeinAcc < 1f)
+        {
+            fadeinAcc += Time.deltaTime / m_FadingInTime;
+
+            GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", 
+                Vector4.Lerp(GetComponent<Renderer>().material.GetColor("_WireframeFrontColour"), m_WireframeColor, fadeinAcc));
+            GetComponent<Renderer>().material.SetColor("_WireframeBackColour", 
+                Vector4.Lerp(GetComponent<Renderer>().material.GetColor("_WireframeFrontColour"), m_WireframeColor, fadeinAcc));
+            yield return null;
+        }
+
+        m_Accumulator = 1f;
         m_CurrentMat = "Wireframe";
-
         OnChangetoWireframe.Invoke();
+        m_LockShader = false;
     }
 
     public void ChangetoFresnel()
@@ -78,14 +93,12 @@ public class ShaderChangeable : MonoBehaviour
     void Update()
     {
         if (m_Accumulator > 0f)
-            m_Accumulator -= Time.deltaTime / m_FadingTime;
+            m_Accumulator -= Time.deltaTime / m_FadingOutTime;
 
         if (m_CurrentMat == "Wireframe")
         {
-            //Color newColor = Vector4.Lerp(Color.black, Color.red, m_Accumulator);
-
-            GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", Vector4.Lerp(Color.black, Color.red, m_Accumulator));
-            GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Vector4.Lerp(Color.black, Color.red, m_Accumulator));
+            GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", Vector4.Lerp(Color.black, m_WireframeColor, m_Accumulator));
+            GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Vector4.Lerp(Color.black, m_WireframeColor, m_Accumulator));
         }
 
     }
