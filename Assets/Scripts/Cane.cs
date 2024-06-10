@@ -118,11 +118,11 @@ public class Cane : MonoBehaviour
     [Tooltip("Power of the slam in relation to the angle the cane is held at")]
     private float m_SlamPowerFactor = 0.5f; /* Power of the slam in relation to the angle the cane is held at */
     [SerializeField]
-    [Range(1f, 20f)]
+    [Range(1f, 50f)]
     [Tooltip("Speed of the action of fanning the cane")]
     private float m_RattleSpeed = 10f;          /* Speed of the action of fanning the cane */
     [SerializeField]
-    [Range(1f, 50f)]
+    [Range(1f, 100f)]
     [Tooltip("Speed of the action of swing the cane left or right")]
     private float m_SwingSpeed = 20f;          /* Speed of the action of swing the cane left or right */
     [SerializeField]

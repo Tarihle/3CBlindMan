@@ -502,8 +502,8 @@ MonoBehaviour:
   m_LiftMaxAngle: 90
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
-  m_RattleSpeed: 10
-  m_SwingSpeed: 20
+  m_RattleSpeed: 20
+  m_SwingSpeed: 50
   m_ConstYawLimit: 45
 --- !u!114 &9039264541403583995
 MonoBehaviour:
