@@ -566,6 +566,24 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 3048107885085763352, guid: 2db2c88351b3cee4db67529daa27b3ff, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 2db2c88351b3cee4db67529daa27b3ff, type: 3}
+--- !u!1 &111409533 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3111565609762313623, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+  m_PrefabInstance: {fileID: 1547269488}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &111409535
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111409533}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 0.027415834, y: 0.02955121, z: 0.050170332}
+  m_Center: {x: 2.7262303e-16, y: -0.0010676878, z: 0.015145636}
 --- !u!1 &114352700
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,8 +697,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114352700}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -754,7 +772,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -807,7 +825,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -923,7 +941,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -5660,8 +5678,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 150230065}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -5735,7 +5753,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -5788,7 +5806,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -5904,7 +5922,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -10472,8 +10490,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 154437137}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -10547,7 +10565,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -10600,7 +10618,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -10716,7 +10734,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -20187,8 +20205,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 276407981}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -20262,7 +20280,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -20315,7 +20333,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -20431,7 +20449,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -30094,7 +30112,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 320423592}
   m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
-  m_LocalPosition: {x: -18.04, y: 15.029093, z: 27.81}
+  m_LocalPosition: {x: -18.04, y: 15.029093, z: 26.67}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -35368,8 +35386,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362340847}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -35443,7 +35461,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -35496,7 +35514,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -35612,7 +35630,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -40180,8 +40198,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 394493127}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -40255,7 +40273,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -40308,7 +40326,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -40424,7 +40442,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -45081,6 +45099,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -9064990342611658168, guid: b27813467a7360640bd707c309d6b886, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8969417572210971711, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -45149,6 +45171,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b27813467a7360640bd707c309d6b886, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8272593504222155511, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -45164,6 +45190,10 @@ PrefabInstance:
     - target: {fileID: -8139853090755257685, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7829626812694088603, guid: b27813467a7360640bd707c309d6b886, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.61
       objectReference: {fileID: 0}
     - target: {fileID: -7787388127012054652, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
@@ -45441,6 +45471,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6303315235482190569, guid: b27813467a7360640bd707c309d6b886, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6386480451222621022, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -45505,6 +45539,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8827843693174623843, guid: b27813467a7360640bd707c309d6b886, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.89
+      objectReference: {fileID: 0}
     - target: {fileID: 8916979045543815761, guid: b27813467a7360640bd707c309d6b886, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -45532,7 +45570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e67dddaf01e1fb4bb98d9cb4ad0528e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 45.35
+      value: 45.48
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e67dddaf01e1fb4bb98d9cb4ad0528e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -45540,7 +45578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e67dddaf01e1fb4bb98d9cb4ad0528e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.13
+      value: 7.18
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e67dddaf01e1fb4bb98d9cb4ad0528e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -45660,9 +45698,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e655c06901dc8eb489eeb1bf03018fe6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: e655c06901dc8eb489eeb1bf03018fe6, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: e655c06901dc8eb489eeb1bf03018fe6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e655c06901dc8eb489eeb1bf03018fe6, type: 3}
@@ -45791,6 +45837,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -45914,9 +45964,17 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9039264541201678120, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.064
+      objectReference: {fileID: 0}
     - target: {fileID: 9039264541201678124, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_IsKinematic
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_Distance
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541628401016, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_Name
@@ -45928,7 +45986,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541628401019, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 45.31
+      value: 45.29
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541628401019, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -45936,7 +45994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541628401019, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.13
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541628401019, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -45992,7 +46050,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 556896921}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 60.12, y: 15.029093, z: 3.46}
+  m_LocalPosition: {x: 59.59, y: 15.029093, z: 2.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -51075,7 +51133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bceafc210a8fa7349994053dc233e366, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.32
+      value: 6.31
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bceafc210a8fa7349994053dc233e366, type: 3}
       propertyPath: m_LocalRotation.w
@@ -51117,13 +51175,41 @@ PrefabInstance:
       propertyPath: m_LightProbeUsage
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 784763683687191213, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 784763683687191213, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_TagString
+      value: ShaderChangeable
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bceafc210a8fa7349994053dc233e366, type: 3}
       propertyPath: m_Name
       value: uploads_files_2643199_door
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 2377172248752321307, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3267858934129310428, guid: bceafc210a8fa7349994053dc233e366, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 5639130524217191108, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8592408913740445013, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bceafc210a8fa7349994053dc233e366, type: 3}
@@ -56480,8 +56566,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668029488}
   m_LocalRotation: {x: 0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.78300095, y: 0.10899999, z: 6.034}
-  m_LocalScale: {x: 0.25, y: 1.12, z: 7.53}
+  m_LocalPosition: {x: -0.78300095, y: 0.10899999, z: 5.46}
+  m_LocalScale: {x: 0.25, y: 1.12, z: 7.43}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 23296066}
@@ -66600,8 +66686,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 755322132}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -66675,7 +66761,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -66728,7 +66814,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -66844,7 +66930,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -72015,8 +72101,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 812408890}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -72090,7 +72176,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -72143,7 +72229,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -72259,7 +72345,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -91223,6 +91309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -91296,6 +91386,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -91714,6 +91808,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -96681,8 +96779,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 942087643}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -96756,7 +96854,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -96809,7 +96907,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -96925,7 +97023,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -102201,8 +102299,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1023676091}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -102276,7 +102374,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -102329,7 +102427,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -102445,7 +102543,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -107013,8 +107111,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1035289368}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -107088,7 +107186,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -107141,7 +107239,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -107257,7 +107355,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -116637,8 +116735,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1039947952}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -116712,7 +116810,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -116765,7 +116863,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -116881,7 +116979,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -121369,7 +121467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8f3dadfef891b8140b565ce2aada9c9f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 34.56
+      value: 34.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8f3dadfef891b8140b565ce2aada9c9f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -121550,8 +121648,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1043972275}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -121625,7 +121723,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -121678,7 +121776,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -121794,7 +121892,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -126380,8 +126478,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075839708}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -126455,7 +126553,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -126508,7 +126606,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -126624,7 +126722,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -136417,8 +136515,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1153427464}
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -0.788002, y: 0.39900002, z: 2.705}
-  m_LocalScale: {x: 0.5, y: 11.5, z: 0.3992824}
+  m_LocalPosition: {x: -0.788002, y: 0.39900002, z: 2.651}
+  m_LocalScale: {x: 0.5, y: 11.31, z: 0.33}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 23296066}
@@ -141317,6 +141415,134 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b98a22d20562a094a8035fd657a2b45a, type: 3}
+--- !u!1 &1228993967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1228993969}
+  - component: {fileID: 1228993968}
+  m_Layer: 0
+  m_Name: RunnedOverSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1228993968
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228993967}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: a1220c9ad43722d4b9df16905974beb8, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1228993969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228993967}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.042984, y: 10.574335, z: 3.8477993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 47
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1231712226 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3221270858342621456, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
@@ -146316,7 +146542,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.3
+      value: 20.86
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
       propertyPath: m_LocalPosition.y
@@ -146474,6 +146700,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 910930535383542432, guid: 2db2c88351b3cee4db67529daa27b3ff, type: 3}
   m_PrefabInstance: {fileID: 458381815}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1361538082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 784763683687191213, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+  m_PrefabInstance: {fileID: 590142216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1361538086
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361538082}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5451303438808170818, guid: bceafc210a8fa7349994053dc233e366, type: 3}
+--- !u!114 &1361538087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361538082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f329999f48c1b43a7fdb50402c0c73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_BaseMat: {fileID: 2100000, guid: 0b1b1859016df2d4c90909626441ade0, type: 2}
+  m_WireframeMat: {fileID: 2100000, guid: f844c727d6c0d0f4fb64859e1d5a4a4f, type: 2}
+  m_FresnelMat: {fileID: 2100000, guid: 115a597635a79f4459cfc1bde68f1b65, type: 2}
+  m_FadingTime: 1
+  m_WireframeColor: {r: 0.755519, g: 0.5434318, b: 0.8113208, a: 0.6039216}
+  OnChangetoWireframe:
+    m_PersistentCalls:
+      m_Calls: []
+  OnChangetoFresnel:
+    m_PersistentCalls:
+      m_Calls: []
+  OnChangetoBase:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1387249851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 520fdeaad5c4b9a468ef937649f0a5fa, type: 3}
@@ -146506,6 +146777,74 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1.4072876, y: 4.6468234, z: 1}
   m_Center: {x: -0.030167503, y: 1.8234123, z: 1.2738544e-16}
+--- !u!114 &1387249857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387249851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d35c71be9a0e7f54d9c87f123ab8f18e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_NumberWaves: 1
+  m_AnimationCurve:
+    m_Mode: 1
+    m_CurveMultiplier: 1
+    m_CurveMin:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_CurveMax:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ConstantMin: 0
+    m_ConstantMax: 0
+  m_WaveSpeed: 1
+  m_Lifetime: 1
+  m_Scale: 4
+  m_PlayFromStart: 1
+  m_Loop: 1
+  m_DeltaPlay: 1
+--- !u!114 &1387249858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387249851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe355cedc4cb69c499c0b6afbc8e7c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ScannerPrefab: {fileID: 3404416765859143256, guid: 8b7948042b7ecc04fa3e6cd07ee99c1c, type: 3}
 --- !u!1001 &1387520567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -146788,8 +147127,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1438630103}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -146863,7 +147202,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -146916,7 +147255,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -147032,7 +147371,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -151631,8 +151970,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441673068}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -151706,7 +152045,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -151759,7 +152098,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -151875,7 +152214,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -161270,6 +161609,79 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1476034541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6303315235482190569, guid: b27813467a7360640bd707c309d6b886, type: 3}
+  m_PrefabInstance: {fileID: 408877615}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1476034544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476034541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d35c71be9a0e7f54d9c87f123ab8f18e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_NumberWaves: 1
+  m_AnimationCurve:
+    m_Mode: 1
+    m_CurveMultiplier: 1
+    m_CurveMin:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_CurveMax:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ConstantMin: 0
+    m_ConstantMax: 0
+  m_WaveSpeed: 1
+  m_Lifetime: 1
+  m_Scale: 4
+  m_PlayFromStart: 1
+  m_Loop: 1
+  m_DeltaPlay: 1
+--- !u!114 &1476034545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476034541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe355cedc4cb69c499c0b6afbc8e7c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ScannerPrefab: {fileID: 3404416765859143256, guid: 8b7948042b7ecc04fa3e6cd07ee99c1c, type: 3}
 --- !u!1001 &1480402664
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161325,6 +161737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -161884,6 +162300,95 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 520fdeaad5c4b9a468ef937649f0a5fa, type: 3}
+--- !u!1001 &1547269488
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_RootOrder
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 49.61
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.336
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8199005351108037487, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3111565609762313623, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Name
+      value: bin (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136383970345519366, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2766212503428324877, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d6bd17b2ad41d2469a6a69967690a91, type: 3}
 --- !u!4 &1565518945 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 200c43422280aee4d8779a74a9ed68e5, type: 3}
@@ -166769,6 +167274,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -166900,8 +167409,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1613024639}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -166975,7 +167484,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -167028,7 +167537,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -167144,7 +167653,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -171974,6 +172483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -172194,7 +172707,7 @@ GameObject:
   - component: {fileID: 1762030745}
   - component: {fileID: 1762030744}
   m_Layer: 0
-  m_Name: Audio Source
+  m_Name: TrafficSound
   m_TagString: TrafficAudio
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -172210,7 +172723,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 94ff922a96c1f97468f92e78ab04e9c2, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 03c70ab0164379043a1d9ecfca3eae71, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -177333,8 +177846,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825436005}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -177408,7 +177921,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -177461,7 +177974,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -177577,7 +178090,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -182675,8 +183188,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1871355043}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -182750,7 +183263,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -182803,7 +183316,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -182919,7 +183432,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -187429,6 +187942,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarStreet
       objectReference: {fileID: 0}
+    - target: {fileID: 4574802278429763940, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
+      propertyPath: TrafficSound1
+      value: 
+      objectReference: {fileID: 1228993968}
     - target: {fileID: 8915919796906511261, guid: f57e32120a1aa704dae2d4c13beb4a58, type: 3}
       propertyPath: endPoint
       value: 
@@ -187719,8 +188236,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2016455998}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -187794,7 +188311,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -187847,7 +188364,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -187963,7 +188480,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -207415,8 +207932,8 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143307458}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 0.2
+  lengthInSec: 1
+  simulationSpeed: 0.01
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -207490,7 +208007,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -207543,7 +208060,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -207659,7 +208176,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.1
+      scalar: 0.2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
