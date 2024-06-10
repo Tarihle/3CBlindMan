@@ -451,7 +451,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Height: 0.5
-  m_Distance: 1
+  m_Distance: 0.75
   m_Player: {fileID: 9039264541201678114}
   m_IsIdleSonarOn: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -502,9 +502,9 @@ MonoBehaviour:
   m_LiftMaxAngle: 90
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
-  m_RattleSpeed: 20
-  m_SwingSpeed: 50
-  m_ConstYawLimit: 45
+  m_RattleSpeed: 50
+  m_SwingSpeed: 100
+  m_ConstYawLimit: 75
 --- !u!114 &9039264541403583995
 MonoBehaviour:
   m_ObjectHideFlags: 0
