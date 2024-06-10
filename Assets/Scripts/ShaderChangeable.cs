@@ -12,6 +12,11 @@ public class ShaderChangeable : MonoBehaviour
     private Material m_WireframeMat;
     [SerializeField]
     private Material m_FresnelMat;
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    private float m_FadingTime = 1f;
+    [SerializeField]
+    private Color m_WireframeColor = Color.red;
 
     private string m_CurrentMat;
 
@@ -51,8 +56,8 @@ public class ShaderChangeable : MonoBehaviour
         m_Accumulator = 1f;
 
         GetComponent<Renderer>().material = m_WireframeMat;
-        GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", Color.red);
-        GetComponent<Renderer>().material.SetColor("_WireframeBackColour", Color.red);
+        GetComponent<Renderer>().material.SetColor("_WireframeFrontColour", m_WireframeColor);
+        GetComponent<Renderer>().material.SetColor("_WireframeBackColour", m_WireframeColor);
 
         m_CurrentMat = "Wireframe";
 
@@ -73,7 +78,7 @@ public class ShaderChangeable : MonoBehaviour
     void Update()
     {
         if (m_Accumulator > 0f)
-            m_Accumulator -= Time.deltaTime;
+            m_Accumulator -= Time.deltaTime / m_FadingTime;
 
         if (m_CurrentMat == "Wireframe")
         {

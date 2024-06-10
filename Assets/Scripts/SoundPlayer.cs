@@ -38,6 +38,9 @@ public class SoundPlayer : MonoBehaviour
             case PLAYMODE.E_SOLO:
                 PlaySolo();
                 break;
+            case PLAYMODE.E_LIST:
+                //PlayList();
+                break;
             case PLAYMODE.E_STANDARD:
                 PlayRandomStandard();
                 break;

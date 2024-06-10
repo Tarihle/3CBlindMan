@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
@@ -79,6 +80,11 @@ public class Player : MonoBehaviour
     [Tooltip("Final size of the wave")]
     private float m_Scale = 10f;                            /* Final size of the wave */
 
+    ////////////////////////////////////////////////////////////
+
+    [Header("Events")]
+    public UnityEvent OnFootstep;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -118,6 +124,8 @@ public class Player : MonoBehaviour
             m_Scanner.CreateScanner(wavePosition);
         else if (m_NumberWaves > 1)
             StartCoroutine(m_Scanner.CreateMultipleScanner(wavePosition, m_NumberWaves));
+
+        OnFootstep.Invoke();
 
         /* Allowing some time between waves/sounds part 2 */
         yield return new WaitForSeconds(m_DeltaFootstep);
