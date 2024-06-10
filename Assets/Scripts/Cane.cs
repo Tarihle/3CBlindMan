@@ -152,7 +152,7 @@ public class Cane : MonoBehaviour
         /* Setting the cane's transformation matrix */
         transform.localPosition = new Vector3(0f, m_Height, 1f);
         transform.eulerAngles = new Vector3(-m_ArmAngle, m_Camera.GetYaw(), 0f);
-        transform.localScale = new Vector3(0.1f, m_Size, 0.1f);
+        //transform.localScale = new Vector3(0.1f, m_Size, 0.1f);
 
         /* Setting scanner parameters */
         m_Scanner.Size = m_Scale;
