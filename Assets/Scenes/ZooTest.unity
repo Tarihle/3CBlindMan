@@ -45956,6 +45956,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3899331120121462566, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_Volume
+      value: 0.502
+      objectReference: {fileID: 0}
     - target: {fileID: 9039264540246846056, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_IsActive
       value: 0
