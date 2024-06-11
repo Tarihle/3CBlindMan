@@ -197,8 +197,10 @@ public class Player : MonoBehaviour
     {
         int layerMask = 1 << 8; /* Ignores cane layer */
 
+        float thickness = 1f;
+
         RaycastHit hit;
-        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, m_CamDir, out hit, m_GrabDistance, layerMask))
+        if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, thickness, m_CamDir, out hit, m_GrabDistance, layerMask))
         {
             //Debug.DrawRay(transform.position, dir * hit.distance);
             //Debug.Log("Hit" + hit.collider.gameObject.name);
