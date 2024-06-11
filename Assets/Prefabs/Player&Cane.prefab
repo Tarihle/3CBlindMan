@@ -535,7 +535,7 @@ MonoBehaviour:
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
   m_RattleSpeed: 50
-  m_SwingSpeed: 100
+  m_SwingSpeed: 300
   m_ConstYawLimit: 75
 --- !u!114 &9039264541403583995
 MonoBehaviour:

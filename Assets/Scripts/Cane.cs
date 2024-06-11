@@ -122,7 +122,6 @@ public class Cane : MonoBehaviour
     [Tooltip("Speed of the action of fanning the cane")]
     private float m_RattleSpeed = 10f;          /* Speed of the action of fanning the cane */
     [SerializeField]
-    [Range(1f, 100f)]
     [Tooltip("Speed of the action of swing the cane left or right")]
     private float m_SwingSpeed = 20f;          /* Speed of the action of swing the cane left or right */
     [SerializeField]
