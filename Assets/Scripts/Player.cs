@@ -47,6 +47,9 @@ public class Player : MonoBehaviour
 
     private bool m_GrabButtonToggle = false;
 
+    //Allow the player to move
+    public static bool canMove = true;
+
     // Direction getter
     public Vector3 GetDir()
     {
@@ -85,6 +88,8 @@ public class Player : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        canMove = true;
+
         /* Fecthing components */
         m_CameraController = FindObjectOfType<CameraController>();
         m_Controller = Singleton<ControllerManager>.Instance.UsedController;
@@ -286,10 +291,10 @@ public class Player : MonoBehaviour
         GrabHandler();
         ThrowHandler();
 
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
-            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+        if ((Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D)) && canMove)
             movement += KeyboardHandler();
-        else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0))
+        else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0) && canMove)
             movement += StickHandler();
 
         //////////
