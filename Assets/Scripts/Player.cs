@@ -18,10 +18,6 @@ public class Player : MonoBehaviour
     [Tooltip("Time between each footstep (in seconds)")]
     private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
     [SerializeField]
-    [Range(0.1f, 10f)]
-    [Tooltip("Maximum distance to grab an object")]
-    private float m_GrabDistance = 3f;   /* Maximum distance to grab an object */
-    [SerializeField]
     [Range(0.1f, 50f)]
     [Tooltip("Force at which grabbed object are thrown")]
     private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
@@ -79,6 +75,17 @@ public class Player : MonoBehaviour
     [SerializeField]
     [Tooltip("Final size of the wave")]
     private float m_Scale = 10f;                            /* Final size of the wave */
+
+    ////////////////////////////////////////////////////////////    
+
+    [SerializeField]
+    [Tooltip("Thickness of the raycast/Radius of the Deadzone sphere")]
+    [Range(0.1f, 5f)]
+    private float m_RaycastThickness = 1f;  /* Thickness of the raycast/Radius of the Deadzone sphere */
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    [Tooltip("Maximum distance to grab an object")]
+    private float m_GrabDistance = 3f;      /* Maximum distance to grab an object */
 
     ////////////////////////////////////////////////////////////
 
@@ -202,10 +209,8 @@ public class Player : MonoBehaviour
     {
         int layerMask = 1 << 8; /* Ignores cane layer */
 
-        float thickness = 1f;
-
         RaycastHit hit;
-        if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, thickness, m_CamDir, out hit, m_GrabDistance, layerMask))
+        if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, m_RaycastThickness, m_CamDir, out hit, m_GrabDistance, layerMask))
         {
             //Debug.DrawRay(transform.position, dir * hit.distance);
             //Debug.Log("Hit" + hit.collider.gameObject.name);
