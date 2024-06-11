@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Player: {fileID: 9039264541201678114}
-  m_Sensitivity: 2
+  m_Sensitivity: 1
 --- !u!114 &3075232805314151743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,8 +267,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Speed: 3.5
   m_DeltaFootstep: 1
-  m_GrabDistance: 3
-  m_ThrowingForce: 10
+  m_GrabDistance: 3.5
+  m_ThrowingForce: 30
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_NumberWaves: 0
   m_AnimationCurve:
@@ -531,7 +531,7 @@ MonoBehaviour:
   m_CollisionWaveSpeed: 1
   m_VibrationPower: 0.15
   m_LiftUpSpeed: 40
-  m_LiftMaxAngle: 90
+  m_LiftMaxAngle: 70
   m_SlamSpeed: 5
   m_SlamPowerFactor: 0.2
   m_RattleSpeed: 50

@@ -205,9 +205,11 @@ public class Player : MonoBehaviour
             if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
             {
                 Debug.Log("Grabbing object");
-
+                
                 m_GrabbedObject = hit.collider.gameObject;
                 m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
+                if (m_GrabbedObject.TryGetComponent(out BoxCollider boxCollider)) boxCollider.isTrigger = true;
+                if (m_GrabbedObject.TryGetComponent(out SphereCollider sphereCollider)) sphereCollider.isTrigger = true;
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
             }
@@ -226,6 +228,8 @@ public class Player : MonoBehaviour
         if (m_GrabbedObject != null)
         {
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            if (m_GrabbedObject.TryGetComponent(out BoxCollider boxCollider)) boxCollider.isTrigger = false;
+            if (m_GrabbedObject.TryGetComponent(out SphereCollider sphereCollider)) sphereCollider.isTrigger = false;
             StartCoroutine(m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase());
             m_GrabbedObject = null;
             m_IsGrabbing = !m_IsGrabbing;
@@ -252,6 +256,8 @@ public class Player : MonoBehaviour
             Debug.Log("Throwing object");
 
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            if (m_GrabbedObject.TryGetComponent(out BoxCollider boxCollider)) boxCollider.isTrigger = false;
+            if (m_GrabbedObject.TryGetComponent(out SphereCollider sphereCollider)) sphereCollider.isTrigger = false;
             StartCoroutine(m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase());
 
             m_GrabbedObject.GetComponent<Rigidbody>().AddForce(m_CamDir * m_ThrowingForce, ForceMode.Impulse);
