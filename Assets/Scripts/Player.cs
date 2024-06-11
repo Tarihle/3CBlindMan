@@ -75,14 +75,18 @@ public class Player : MonoBehaviour
 
     ////////////////////////////////////////////////////////////    
 
-    [SerializeField]
-    [Tooltip("Thickness of the raycast/Radius of the Deadzone sphere")]
-    [Range(0.1f, 5f)]
-    private float m_RaycastThickness = 1f;  /* Thickness of the raycast/Radius of the Deadzone sphere */
+    //[SerializeField]
+    //[Tooltip("Thickness of the raycast/Radius of the Deadzone sphere")]
+    //[Range(0.1f, 5f)]
+    //private float m_RaycastThickness = 1f;  /* Thickness of the raycast/Radius of the Deadzone sphere */
     [SerializeField]
     [Range(0.1f, 10f)]
     [Tooltip("Maximum distance to grab an object")]
     private float m_GrabDistance = 3f;      /* Maximum distance to grab an object */
+    [SerializeField]
+    [Range(0.1f, 10f)]
+    [Tooltip("Distance the grabbed object is held at")]
+    private float m_HoldDistance = 2f;      /* Distance the grabbed object is held at */
 
     ////////////////////////////////////////////////////////////
 
@@ -205,7 +209,11 @@ public class Player : MonoBehaviour
         int layerMask = 1 << 8; /* Ignores cane layer */
 
         RaycastHit hit;
-        if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, m_RaycastThickness, m_CamDir, out hit, m_GrabDistance, layerMask))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, m_CamDir, out hit, m_GrabDistance, layerMask) ||
+            Physics.Raycast(transform.position + Vector3.up, m_CamDir, out hit, m_GrabDistance, layerMask) ||
+            Physics.Raycast(transform.position + Vector3.up, m_CamDir, out hit, m_GrabDistance, layerMask) ||
+            Physics.Raycast(transform.position + Vector3.up * 0.5f + Vector3.left * 0.5f, m_CamDir, out hit, m_GrabDistance, layerMask) ||
+            Physics.Raycast(transform.position + Vector3.up * 0.5f + Vector3.right * 0.5f, m_CamDir, out hit, m_GrabDistance, layerMask))
         {
             //Debug.DrawRay(transform.position, dir * hit.distance);
             //Debug.Log("Hit" + hit.collider.gameObject.name);
@@ -243,7 +251,7 @@ public class Player : MonoBehaviour
     {
         if (m_GrabbedObject != null)
         {
-            Vector3 newPosition = transform.position + Vector3.up * 0.5f + m_CamDir * m_GrabDistance;
+            Vector3 newPosition = transform.position + Vector3.up * 0.5f + m_CamDir * m_HoldDistance;
             m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
         }
     }
