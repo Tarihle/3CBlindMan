@@ -210,10 +210,10 @@ public class Player : MonoBehaviour
         int layerMask = 1 << 8; /* Ignores cane layer */
 
         RaycastHit hit;
-        if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, m_RaycastThickness, m_CamDir, out hit, m_GrabDistance, layerMask))
+        if (Physics.SphereCast(transform.position + Vector3.up, m_RaycastThickness, m_CamDir, out hit, m_GrabDistance, layerMask))
         {
-            //Debug.DrawRay(transform.position, dir * hit.distance);
-            //Debug.Log("Hit" + hit.collider.gameObject.name);
+            Debug.DrawRay(transform.position, m_CamDir * m_GrabDistance);
+            Debug.Log("Hit" + hit.collider.gameObject.name);
             if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
             {
                 Debug.Log("Grabbing object");

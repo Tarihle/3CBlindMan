@@ -12,6 +12,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -51,6 +63,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966661, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -3354419585745050566, guid: f80774a3912d05e489bb879d51a3921f, type: 3}
     - target: {fileID: 4986873644861966680, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Name
       value: Drink2
@@ -71,5 +91,9 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: -3354419585745050566, guid: f80774a3912d05e489bb879d51a3921f, type: 3}
+    - target: {fileID: 7067116103946611503, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_Center.y
+      value: 0.1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
