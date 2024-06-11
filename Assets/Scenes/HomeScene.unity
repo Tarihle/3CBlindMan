@@ -6473,6 +6473,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3899331120121462566, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9039264540246846056, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6522,8 +6526,16 @@ PrefabInstance:
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_SlamSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_SwingSpeed
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_LiftUpSpeed
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_RattleSpeed
@@ -6532,6 +6544,14 @@ PrefabInstance:
     - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_ConstYawLimit
       value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_SlamPowerFactor
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039264541403583996, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
+      propertyPath: m_CollisionPowerFactor
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9039264541403583997, guid: 40ac2c6acddaf804a88bcbaea2933dfc, type: 3}
       propertyPath: m_LocalScale.x
@@ -21433,7 +21453,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 1f1f22e7d5708ec4bb302d936937589a, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 115a597635a79f4459cfc1bde68f1b65, type: 2}
+      objectReference: {fileID: 2100000, guid: 21ca8723c11d2d34abf1e9e595b0942a, type: 2}
     - target: {fileID: 919132149155446097, guid: 1f1f22e7d5708ec4bb302d936937589a, type: 3}
       propertyPath: m_Name
       value: light_switch_01
@@ -35022,12 +35042,12 @@ GameObject:
   m_Component:
   - component: {fileID: 1672562995}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: sonar tests
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1672562995
 Transform:
   m_ObjectHideFlags: 0
