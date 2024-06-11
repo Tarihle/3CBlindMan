@@ -482,7 +482,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1df8065e66c1504fb9fa7ba79168bfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Height: 0.5
+  m_Height: 0.6
   m_Distance: 1
   m_Player: {fileID: 9039264541201678114}
   m_IsIdleSonarOn: 0
