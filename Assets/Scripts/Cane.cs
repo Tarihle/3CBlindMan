@@ -37,6 +37,8 @@ public class Cane : MonoBehaviour
     private float m_HorizontalOffset = -0.15f;  /* Horizontal offset between the player's and the cane's position */
 
     private CameraController m_Camera;          /* Camera */
+
+    private Player m_PlayerScript;              /* Player's script */     
     
     private Gamepad m_Controller;               /* Controller */
 
@@ -51,6 +53,8 @@ public class Cane : MonoBehaviour
     private float m_BaseRattleSpeed = 0f;
 
     private bool m_SwingDirection = false;       /* Boolean to check the direction of the swing (false = outwards, true = inwards) */
+
+    private Material m_Material;
     
     // IsColliding getter
     public bool GetIsColliding()
@@ -139,6 +143,8 @@ public class Cane : MonoBehaviour
         m_Camera = FindObjectOfType<CameraController>();
         m_Controller = Singleton<ControllerManager>.Instance.UsedController;
         m_Scanner = GetComponent<Scanner>();
+        m_Material = GetComponent<Renderer>().material;
+        m_PlayerScript = m_Player.GetComponent<Player>();
 
         /* Setting the cane's parameters */
         m_Size = Mathf.Sqrt(m_Distance * m_Distance + m_Height * m_Height); /* Pythagoras */
@@ -237,8 +243,16 @@ public class Cane : MonoBehaviour
         }
     }
 
+    public void ChangeColor(Color color)
+    {
+        m_Material.SetColor("_FresnelColor", color);
+    }
+
     private IEnumerator CaneHoldSlam()
     {
+        if (!m_PlayerScript.CanSlam())
+            yield break;
+
         float accumulator = 0f;
 
         /* Holds cane up */
@@ -269,6 +283,8 @@ public class Cane : MonoBehaviour
             m_ArmAngle = m_ConstArmAngle;
             m_VerticalOffset = m_ConstVerticalOffset;
             m_SlamOn = true;
+            ChangeColor(Color.white);
+            m_PlayerScript.StepCounter = 0;
         }
     }
 
