@@ -18,9 +18,8 @@ public class Player : MonoBehaviour
     [Tooltip("Time between each footstep (in seconds)")]
     private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
     [SerializeField]
-    [Range(0.1f, 50f)]
-    [Tooltip("Force at which grabbed object are thrown")]
-    private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
+    [Tooltip("Number of steps to enable cane slam")]
+    private uint m_StepObjective = 1;       /* Number of steps to enable cane slam */
 
     ////////////////////////////////////////////////////////////
 
@@ -58,12 +57,19 @@ public class Player : MonoBehaviour
     }
 
     private bool m_CanRelease = true;
-    // CanMove getter
-    public bool ReleaseThrowEnabler
-    {
-        get { return m_CanRelease; }
 
-        set { m_CanRelease = value; }
+    private uint m_StepCounter = 0;             /* Step counter for cane slam cooldown */
+    // StepCounter getter/setter
+    public uint StepCounter
+    {
+        get { return m_StepCounter; }
+
+        set { m_StepCounter = value; }
+    }
+
+    public bool CanSlam() 
+    { 
+        return (m_StepCounter >= m_StepObjective);
     }
 
     ////////////////////////////////////////////////////////////
@@ -92,6 +98,7 @@ public class Player : MonoBehaviour
 
     ////////////////////////////////////////////////////////////    
 
+    [Header("Grab parameters")]
     //[SerializeField]
     //[Tooltip("Thickness of the raycast/Radius of the Deadzone sphere")]
     //[Range(0.1f, 5f)]
@@ -104,6 +111,10 @@ public class Player : MonoBehaviour
     [Range(0.1f, 10f)]
     [Tooltip("Distance the grabbed object is held at")]
     private float m_HoldDistance = 2f;      /* Distance the grabbed object is held at */
+    [SerializeField]
+    [Range(0.1f, 50f)]
+    [Tooltip("Force at which grabbed object are thrown")]
+    private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
 
     ////////////////////////////////////////////////////////////
 
@@ -138,6 +149,7 @@ public class Player : MonoBehaviour
             yield break;
 
         m_IsFootstepPlaying = true;
+        m_StepCounter += 1;
 
         /* Coordinates of the player on the ground */
         Vector3 wavePosition = transform.position - new Vector3(0f, m_PlayerHeight, 0f);
@@ -236,7 +248,6 @@ public class Player : MonoBehaviour
             //Debug.Log("Hit" + hit.collider.gameObject.name);
             if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
             {
-                Debug.Log("Grabbing object");
 
                 m_GrabbedObject = hit.collider.gameObject;
                 m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
@@ -244,7 +255,9 @@ public class Player : MonoBehaviour
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
 
-                if(m_GrabbedObject.name == "Cake")
+                Debug.Log("Grabbing object: " + m_GrabbedObject.name);
+
+                if (m_GrabbedObject.name == "Cake")
                     m_CanRelease = false;
             }
 
@@ -342,5 +355,7 @@ public class Player : MonoBehaviour
         {
             UpdateGrabbedObjectPosition();
         }
+        if (m_StepCounter == m_StepObjective)
+            m_Cane.ChangeColor(Color.yellow);
     }
 }
