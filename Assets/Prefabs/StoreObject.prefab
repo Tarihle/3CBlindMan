@@ -65,7 +65,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414553250543941609, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
       propertyPath: m_FadingInTime
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3414553250543941609, guid: 7646ecdf77c38f349ba8b79f0f954748, type: 3}
       propertyPath: m_FadingOutTime
