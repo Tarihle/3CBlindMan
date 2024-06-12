@@ -37,6 +37,17 @@ public class SoundEmittingObject : MonoBehaviour
     private float m_DeltaPlay = 1f;
 
     private bool m_IsPlaying = false;
+    private bool m_ShouldPlay = false;
+    // m_ShouldPlay getter/setter
+    public bool EmitterEnabler
+    {
+        get { return m_ShouldPlay; }
+
+        set {
+            if (!m_PlayFromStart)
+                m_ShouldPlay = value;
+            }
+    }
 
     ////////////////////////////////////////////////////////////
 
@@ -53,7 +64,7 @@ public class SoundEmittingObject : MonoBehaviour
         m_Scanner.Color = m_Color;
 
         if (m_PlayFromStart)
-            StartCoroutine(BeginEmission());
+            m_ShouldPlay = true;
     }
 
     IEnumerator BeginEmission()
@@ -76,19 +87,12 @@ public class SoundEmittingObject : MonoBehaviour
 
     }
 
-    //private void OnParticleCollision(GameObject other)
-    //{
-    //    Debug.Log("Super Collision");
-    //}
-
     // Update is called once per frame
     void Update()
     {
-        if (m_Loop && !m_IsPlaying)
+        if (m_Loop && !m_IsPlaying && m_ShouldPlay)
         {
             StartCoroutine(BeginEmission());
         }
-        //if (Input.GetKeyDown(KeyCode.K))
-        //    StartCoroutinBeginEmission();
     }
 }
