@@ -261,7 +261,10 @@ public class Player : MonoBehaviour
                 Debug.Log("Grabbing object: " + m_GrabbedObject.name);
 
                 if (m_GrabbedObject.name == "Cake")
+                {
                     m_CanRelease = false;
+                    m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
+                }
             }
 
             if (hit.collider.gameObject.GetComponent<SoundEmittingObject>() != null)
@@ -293,7 +296,7 @@ public class Player : MonoBehaviour
 
     private void UpdateGrabbedObjectPosition()
     {
-        if (m_GrabbedObject != null && m_CanRelease)
+        if (m_GrabbedObject != null)
         {
             Vector3 newPosition = transform.position + Vector3.up * 0.5f + m_CamDir * m_HoldDistance;
             m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
@@ -302,7 +305,7 @@ public class Player : MonoBehaviour
 
     private void ThrowHandler()
     {
-        if (!m_IsGrabbing)
+        if (!m_IsGrabbing || !m_CanRelease)
             return;
 
         if ((Input.GetKeyDown(KeyCode.X) || m_Controller != null && (m_Controller.rightShoulder.isPressed || m_Controller.leftShoulder.isPressed))
