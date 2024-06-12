@@ -19,7 +19,10 @@ public class Player : MonoBehaviour
     private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
     [SerializeField]
     [Tooltip("Number of steps to enable cane slam")]
-    private uint m_StepObjective = 1;       /* Number of steps to enable cane slam */
+    private uint m_StepObjective = 1;   /* Number of steps to enable cane slam */
+    [SerializeField]
+    [Tooltip("Slam activated color")]
+    Color m_SlamColor = Color.yellow;   /* Slam activated color */
 
     ////////////////////////////////////////////////////////////
 
@@ -356,6 +359,6 @@ public class Player : MonoBehaviour
             UpdateGrabbedObjectPosition();
         }
         if (m_StepCounter == m_StepObjective)
-            m_Cane.ChangeColor(Color.yellow);
+            m_Cane.ChangeColor(m_SlamColor);
     }
 }
