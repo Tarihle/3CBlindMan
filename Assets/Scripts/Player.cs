@@ -37,16 +37,33 @@ public class Player : MonoBehaviour
     private float m_YawAngle = 0f;              /* Horizontal angle to calculate player's direction */
     private Vector3 m_Direction = Vector3.zero; /* Player's direction */
     private Vector3 m_CamDir = Vector3.zero;    /* Camera's direction */
+    // Direction getter
+    public Vector3 GetDir()
+    {
+        return m_Direction;
+    }
 
     private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
     private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
 
     private bool m_GrabButtonToggle = false;
 
-    // Direction getter
-    public Vector3 GetDir()
+    private bool m_CanMove = true;
+    // CanMove getter
+    public bool MovementEnabler
     {
-        return m_Direction;
+        get { return m_CanMove; }
+
+        set { m_CanMove = value; }
+    }
+
+    private bool m_CanRelease = true;
+    // CanMove getter
+    public bool ReleaseThrowEnabler
+    {
+        get { return m_CanRelease; }
+
+        set { m_CanRelease = value; }
     }
 
     ////////////////////////////////////////////////////////////
