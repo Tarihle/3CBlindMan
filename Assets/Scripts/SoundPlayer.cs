@@ -65,6 +65,9 @@ public class SoundPlayer : MonoBehaviour
     {
         if (m_AudioClips == null)
             return;
+
+        Debug.Log("Playing sound" + m_AudioClips[0].name);
+
         m_MainSource.clip = m_AudioClips[0];
         m_MainSource.Play();
     }

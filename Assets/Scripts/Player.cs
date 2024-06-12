@@ -315,11 +315,14 @@ public class Player : MonoBehaviour
         GrabHandler();
         ThrowHandler();
 
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
-            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
-            movement += KeyboardHandler();
-        else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0))
-            movement += StickHandler();
+        if (m_CanMove)
+        { 
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
+                Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+                movement += KeyboardHandler();
+            else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0))
+                movement += StickHandler();
+        }
 
         //////////
 

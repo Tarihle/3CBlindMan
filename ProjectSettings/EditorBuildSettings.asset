@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/HomeScene.unity
+    path: Assets/Scenes/ZooTest.unity
     guid: 5677594d794133d49a4ec0d9173ebefc
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
