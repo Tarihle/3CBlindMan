@@ -12,6 +12,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966658, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -51,9 +63,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966659, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_WireframeColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966659, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_WireframeColor.g
+      value: 0.8296585
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966659, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_WireframeColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4986873644861966660, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4986873644861966660, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Materials.Array.data[1]
@@ -78,7 +102,7 @@ PrefabInstance:
     - target: {fileID: 4986873644861966661, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -5546347261141537002, guid: c00ed73a16aa3eb499dcef07ed744414, type: 3}
+      objectReference: {fileID: -5546347261141537002, guid: 556c13404b990d143b7350c0dbac5de6, type: 3}
     - target: {fileID: 4986873644861966680, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Name
       value: Cake
