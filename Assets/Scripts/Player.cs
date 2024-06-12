@@ -243,6 +243,9 @@ public class Player : MonoBehaviour
                 m_GrabbedObject.GetComponent<Collider>().isTrigger = true;
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
+
+                if(m_GrabbedObject.name == "Cake")
+                    m_CanRelease = false;
             }
 
             if (hit.collider.gameObject.GetComponent<SoundEmittingObject>() != null)
@@ -262,7 +265,7 @@ public class Player : MonoBehaviour
     {
         Debug.Log("Releasing object");
 
-        if (m_GrabbedObject != null)
+        if (m_GrabbedObject != null && m_CanRelease)
         {
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
             m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
@@ -274,7 +277,7 @@ public class Player : MonoBehaviour
 
     private void UpdateGrabbedObjectPosition()
     {
-        if (m_GrabbedObject != null)
+        if (m_GrabbedObject != null && m_CanRelease)
         {
             Vector3 newPosition = transform.position + Vector3.up * 0.5f + m_CamDir * m_HoldDistance;
             m_GrabbedObject.GetComponent<Rigidbody>().MovePosition(newPosition);
