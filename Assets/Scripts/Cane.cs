@@ -77,7 +77,7 @@ public class Cane : MonoBehaviour
     private float m_WaveSpeed = 1f;                     /* Speed of the wave (as a percentage, 1 is 100%) */
     [SerializeField]
     [Tooltip("Time the wave is visible (in seconds)")]
-    private float m_Lifetime = 1f;                      /* Time the wave is visible (in seconds) */
+    private float m_Lifetime = 0.8f;                      /* Time the wave is visible (in seconds) */
     [SerializeField]
     [Tooltip("Final size of the wave")]
     private float m_Scale = 10f;                        /* Final size of the wave */
@@ -102,7 +102,7 @@ public class Cane : MonoBehaviour
     [Tooltip("Vibration power when colliding with an object")]
     private float m_VibrationPower = 0.5f;  /* Vibration power when colliding with an object */
     [SerializeField]
-    [Range(1f, 50f)]
+    [Range(1f, 100f)]
     [Tooltip("Speed of the action of lifting the cane up")]
     private float m_LiftUpSpeed = 5f;       /* Speed of the action of lifting the cane up */
     [SerializeField]
@@ -114,15 +114,14 @@ public class Cane : MonoBehaviour
     [Tooltip("Speed of the action of lifting the cane up")]
     private float m_SlamSpeed = 5f;         /* Speed of the action of slamming the cane on the ground */
     [SerializeField]
-    [Range(0.1f, 1f)]
+    [Range(0.0f, 1f)]
     [Tooltip("Power of the slam in relation to the angle the cane is held at")]
     private float m_SlamPowerFactor = 0.5f; /* Power of the slam in relation to the angle the cane is held at */
     [SerializeField]
-    [Range(1f, 20f)]
+    [Range(1f, 50f)]
     [Tooltip("Speed of the action of fanning the cane")]
     private float m_RattleSpeed = 10f;          /* Speed of the action of fanning the cane */
     [SerializeField]
-    [Range(1f, 50f)]
     [Tooltip("Speed of the action of swing the cane left or right")]
     private float m_SwingSpeed = 20f;          /* Speed of the action of swing the cane left or right */
     [SerializeField]

@@ -35,6 +35,7 @@ public class Grabbable : MonoBehaviour
     [Range(0.1f, 10f)]
     [Tooltip("Power of the collision wave, in relation to the player's speed")]
     private float m_CollisionPowerFactor = 5f;              /* Power of the collision wave, in relation to the object's mass */
+    private bool m_activated = false;
 
     // Start is called before the first frame update
     void Start()
@@ -51,6 +52,7 @@ public class Grabbable : MonoBehaviour
         m_Scanner.Color = m_Color;
 
         m_CollisionPowerFactor *= m_Rigidbody.mass;
+        Invoke(nameof(ActivateSonar), 1f);
     }
 
     // Creates a "echo" wave at a point in space
@@ -66,6 +68,7 @@ public class Grabbable : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (!m_activated) return;
         /* Entering colliding state */
         if (collision.gameObject.layer == 8 || collision.gameObject.layer == 7)
         {
@@ -74,6 +77,8 @@ public class Grabbable : MonoBehaviour
         }
     }
 
+    private void ActivateSonar() => m_activated = true;
+    
     // Update is called once per frame
     void Update()
     {
