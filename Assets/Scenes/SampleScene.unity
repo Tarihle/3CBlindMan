@@ -543,7 +543,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &505072513
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -674,7 +674,7 @@ MonoBehaviour:
   m_WaveSpeed: 1
   m_Lifetime: 1
   m_Scale: 10
-  m_PlayFromStart: 1
+  m_PlayFromStart: 0
   m_Loop: 1
   m_DeltaPlay: 1
 --- !u!114 &505072518

@@ -244,6 +244,12 @@ public class Player : MonoBehaviour
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
             }
+
+            if (hit.collider.gameObject.GetComponent<SoundEmittingObject>() != null)
+            {
+                SoundEmittingObject emitter = hit.collider.gameObject.GetComponent<SoundEmittingObject>();
+                emitter.EmitterEnabler = !emitter.EmitterEnabler;
+            }
         }
         else
         {
