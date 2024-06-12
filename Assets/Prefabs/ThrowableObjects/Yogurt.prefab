@@ -51,6 +51,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4986873644861966661, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8826668894687678436, guid: 07d1656665f0d0b40b2446793b00c9f6, type: 3}
     - target: {fileID: 4986873644861966680, guid: 8e6e41f8760711047a0b5a7219fb2cc5, type: 3}
       propertyPath: m_Name
       value: Yogurt
