@@ -1,89 +1,190 @@
-// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
-
-Shader "Custom/AlwaysOnTop" {
-    Properties {
-        _MainTex ("Font Texture", 2D) = "white" {}
-        _Color ("Text Color", Color) = (1,1,1,1)
-        
-        _StencilComp ("Stencil Comparison", Float) = 8
-        _Stencil ("Stencil ID", Float) = 0
-        _StencilOp ("Stencil Operation", Float) = 0
-        _StencilWriteMask ("Stencil Write Mask", Float) = 255
-        _StencilReadMask ("Stencil Read Mask", Float) = 255
-
-        _ColorMask ("Color Mask", Float) = 15
+Shader "Always_On_Top"
+{
+    Properties
+    {
+        _MainTex ("Texture", 2D) = "white" {}
+        _WireframeFrontColour("Wireframe front colour", color) = (1.0, 1.0, 1.0, 1.0)
+        _WireframeBackColour("Wireframe back colour", color) = (1.0, 1.0, 1.0, 1.0)
+        _WireframeAliasing("Wireframe aliasing", float) = 1.5
+        // Added properties for stencil and color mask
+        _StencilComp ("Stencil Comparison", Float) = 8 // GD
+        _Stencil ("Stencil ID", Float) = 0 // GD
+        _StencilOp ("Stencil Operation", Float) = 0 // GD
+        _StencilWriteMask ("Stencil Write Mask", Float) = 255 // GD
+        _StencilReadMask ("Stencil Read Mask", Float) = 255 // GD
+        _ColorMask ("Color Mask", Float) = 15 // GD
     }
-
-    SubShader {
-
-        Tags 
-        {
-            "Queue"="Transparent"
-            "IgnoreProjector"="True"
-            "RenderType"="Transparent"
-            "PreviewType"="Plane"
-        }
-        
-        Stencil
-        {
-            Ref [_Stencil]
-            Comp [_StencilComp]
-            Pass [_StencilOp] 
-            ReadMask [_StencilReadMask]
-            WriteMask [_StencilWriteMask]
-        }
-        
-        Lighting Off 
-        Cull Off 
-        ZTest Off
-        ZWrite Off 
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" "Queue"="Transparent" }
+        LOD 100
         Blend SrcAlpha OneMinusSrcAlpha
-        ColorMask [_ColorMask]
 
-        Pass 
+        Stencil // GD
+        { 
+            Ref [_Stencil] 
+            Comp [_StencilComp] 
+            Pass [_StencilOp] 
+            ReadMask [_StencilReadMask] 
+            WriteMask [_StencilWriteMask] 
+        }
+
+        // GD
+        Lighting Off 
+        Cull Off
+        ZTest Off 
+        ZWrite Off 
+        ColorMask [_ColorMask] 
+        // GD
+
+        Pass
         {
+            // Removes the front facing triangles, this enables us to create the wireframe for those behind.
+            Cull Front
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma geometry geom
 
             #include "UnityCG.cginc"
 
-            struct appdata_t {
+            struct appdata
+            {
                 float4 vertex : POSITION;
-                fixed4 color : COLOR;
-                float2 texcoord : TEXCOORD0;
+                float2 uv : TEXCOORD0;
             };
 
-            struct v2f {
+            struct v2f
+            {
+                float2 uv : TEXCOORD0;
+                UNITY_FOG_COORDS(1)
                 float4 vertex : SV_POSITION;
-                fixed4 color : COLOR;
-                float2 texcoord : TEXCOORD0;
+            };
+
+            // We add our barycentric variables to the geometry struct.
+            struct g2f {
+                float4 pos : SV_POSITION;
+                float3 barycentric : TEXCOORD0;
             };
 
             sampler2D _MainTex;
-            uniform float4 _MainTex_ST;
-            uniform fixed4 _Color;
-            
-            v2f vert (appdata_t v)
+            float4 _MainTex_ST;
+
+            v2f vert (appdata v)
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
-                o.color = v.color * _Color;
-                o.texcoord = TRANSFORM_TEX(v.texcoord, _MainTex);
-#ifdef UNITY_HALF_TEXEL_OFFSET
-                o.vertex.xy += (_ScreenParams.zw-1.0)*float2(-1,1);
-#endif
+                o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+                UNITY_TRANSFER_FOG(o,o.vertex);
                 return o;
             }
 
-            fixed4 frag (v2f i) : SV_Target
-            {
-                fixed4 col = i.color;
-                col.a *= tex2D(_MainTex, i.texcoord).a;
-                clip (col.a - 0.01);
-                return col;
+            // This applies the barycentric coordinates to each vertex in a triangle.
+            [maxvertexcount(3)]
+            void geom(triangle v2f IN[3], inout TriangleStream<g2f> triStream) {
+                g2f o;
+                o.pos = IN[0].vertex;
+                o.barycentric = float3(1.0, 0.0, 0.0);
+                triStream.Append(o);
+                o.pos = IN[1].vertex;
+                o.barycentric = float3(0.0, 1.0, 0.0);
+                triStream.Append(o);
+                o.pos = IN[2].vertex;
+                o.barycentric = float3(0.0, 0.0, 1.0);
+                triStream.Append(o);
             }
-            ENDCG 
+
+            fixed4 _WireframeBackColour;
+            float _WireframeAliasing;
+
+            fixed4 frag(g2f i) : SV_Target
+            {
+                // Calculate the unit width based on triangle size.
+                float3 unitWidth = fwidth(i.barycentric);
+                // Alias the line a bit.
+                float3 aliased = smoothstep(float3(0.0, 0.0, 0.0), unitWidth * _WireframeAliasing, i.barycentric);
+                // Use the coordinate closest to the edge.
+                float alpha = 1 - min(aliased.x, min(aliased.y, aliased.z));
+                // Set to our backwards facing wireframe colour.
+                return fixed4(_WireframeBackColour.r, _WireframeBackColour.g, _WireframeBackColour.b, alpha);
+            }
+            ENDCG
+        }
+
+        Pass
+        {
+            // Removes the back facing triangles.
+            Cull Back
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma geometry geom
+            // make fog work
+            #pragma multi_compile_fog
+
+            #include "UnityCG.cginc"
+
+            struct appdata
+            {
+                float4 vertex : POSITION;
+                float2 uv : TEXCOORD0;
+            };
+
+            struct v2f
+            {
+                float2 uv : TEXCOORD0;
+                UNITY_FOG_COORDS(1)
+                float4 vertex : SV_POSITION;
+            };
+
+            // We add our barycentric variables to the geometry struct.
+            struct g2f {
+                float4 pos : SV_POSITION;
+                float3 barycentric : TEXCOORD0;
+            };
+
+            sampler2D _MainTex;
+            float4 _MainTex_ST;
+
+            v2f vert(appdata v)
+            {
+                v2f o;
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+                UNITY_TRANSFER_FOG(o,o.vertex);
+                return o;
+            }
+
+            // This applies the barycentric coordinates to each vertex in a triangle.
+            [maxvertexcount(3)]
+            void geom(triangle v2f IN[3], inout TriangleStream<g2f> triStream) {
+                g2f o;
+                o.pos = IN[0].vertex;
+                o.barycentric = float3(1.0, 0.0, 0.0);
+                triStream.Append(o);
+                o.pos = IN[1].vertex;
+                o.barycentric = float3(0.0, 1.0, 0.0);
+                triStream.Append(o);
+                o.pos = IN[2].vertex;
+                o.barycentric = float3(0.0, 0.0, 1.0);
+                triStream.Append(o);
+            }
+
+            fixed4 _WireframeFrontColour;
+            float _WireframeAliasing;
+
+            fixed4 frag(g2f i) : SV_Target
+            {
+                // Calculate the unit width based on triangle size.
+                float3 unitWidth = fwidth(i.barycentric);
+                // Alias the line a bit.
+                float3 aliased = smoothstep(float3(0.0, 0.0, 0.0), unitWidth * _WireframeAliasing, i.barycentric);
+                // Use the coordinate closest to the edge.
+                float alpha = 1 - min(aliased.x, min(aliased.y, aliased.z));
+                // Set to our forwards facing wireframe colour.
+                return fixed4(_WireframeFrontColour.r, _WireframeFrontColour.g, _WireframeFrontColour.b, alpha);
+            }
+            ENDCG
         }
     }
 }
