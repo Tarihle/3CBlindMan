@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4574802278429763940}
   - component: {fileID: 8915919796906511261}
   - component: {fileID: -6679283836209781363}
+  - component: {fileID: -7780566632500661293}
   m_Layer: 0
   m_Name: CarStreet
   m_TagString: Untagged
@@ -61,6 +62,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bedc560f83354c4e93ec285e8717b3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnCollision:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -7780566632500661293}
+        m_TargetAssemblyTypeName: SoundPlayer, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &8915919796906511261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93,6 +109,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-7780566632500661293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4048913534517513573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404c50016e7eb464fb51be95b9498f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AudioClips:
+  - {fileID: 8300000, guid: a1220c9ad43722d4b9df16905974beb8, type: 3}
+  m_RandomMode: 0
+  m_Volume: 1
 --- !u!1001 &2778852078465891222
 PrefabInstance:
   m_ObjectHideFlags: 0

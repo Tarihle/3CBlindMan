@@ -35,7 +35,12 @@ public class Grabbable : MonoBehaviour
     [Range(0.1f, 10f)]
     [Tooltip("Power of the collision wave, in relation to the player's speed")]
     private float m_CollisionPowerFactor = 5f;              /* Power of the collision wave, in relation to the object's mass */
-    private bool m_activated = false;
+    [SerializeField]
+    [Range(0.1f, 5f)]
+    [Tooltip("Cooldown of the collision")]
+    private float m_CollisionCoolDown = 1f;                 /* Cooldown of the collision */
+
+    private float m_Cooldown;                               /* Current cooldown timer */
 
     // Start is called before the first frame update
     void Start()
@@ -52,7 +57,8 @@ public class Grabbable : MonoBehaviour
         m_Scanner.Color = m_Color;
 
         m_CollisionPowerFactor *= m_Rigidbody.mass;
-        Invoke(nameof(ActivateSonar), 1f);
+
+        m_Cooldown = m_CollisionCoolDown;
     }
 
     // Creates a "echo" wave at a point in space
@@ -68,20 +74,23 @@ public class Grabbable : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!m_activated) return;
+        if (m_Cooldown > 0f) 
+            return;
+
         /* Entering colliding state */
         if (collision.gameObject.layer == 8 || collision.gameObject.layer == 7)
         {
             StartCoroutine(m_Scanner.CreateMultipleScannerParameterized(collision.GetContact(0).point,
                 (ushort)m_CollisionPowerFactor, m_CollisionPowerFactor * m_Scale, m_CollisionPowerFactor * m_Lifetime, m_WaveSpeed));
+
+            m_Cooldown = m_CollisionCoolDown;
         }
     }
-
-    private void ActivateSonar() => m_activated = true;
     
     // Update is called once per frame
     void Update()
     {
-        
+        if (m_Cooldown > 0f)
+            m_Cooldown -= Time.deltaTime;
     }
 }
