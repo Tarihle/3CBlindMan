@@ -308,8 +308,8 @@ MonoBehaviour:
   m_WaveSpeed: 0.75
   m_Lifetime: 2
   m_Scale: 10
-  m_RaycastThickness: 0.75
   m_GrabDistance: 4
+  m_HoldDistance: 1
   OnFootstep:
     m_PersistentCalls:
       m_Calls:

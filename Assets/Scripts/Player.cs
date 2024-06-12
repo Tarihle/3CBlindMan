@@ -223,6 +223,7 @@ public class Player : MonoBehaviour
 
                 m_GrabbedObject = hit.collider.gameObject;
                 m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
+                m_GrabbedObject.GetComponent<Collider>().isTrigger = true;
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
             }
@@ -241,6 +242,7 @@ public class Player : MonoBehaviour
         if (m_GrabbedObject != null)
         {
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
             StartCoroutine(m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase());
             m_GrabbedObject = null;
             m_IsGrabbing = !m_IsGrabbing;
@@ -267,6 +269,7 @@ public class Player : MonoBehaviour
             Debug.Log("Throwing object");
 
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
+            m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
             StartCoroutine(m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoBase());
 
             m_GrabbedObject.GetComponent<Rigidbody>().AddForce(m_CamDir * m_ThrowingForce, ForceMode.Impulse);

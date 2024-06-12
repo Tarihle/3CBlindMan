@@ -22,7 +22,7 @@ public class CarCollision : MonoBehaviour
             StartCoroutine(FadeOut());
 
             GameObject.FindWithTag("TrafficAudio").GetComponent<AudioSource>().Stop();
-            Player.canMove = false;
+            // Player.canMove = false;
 
             collision.gameObject.GetComponent<Rigidbody>().isKinematic = true;
 
