@@ -2,10 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Templated class to create singleton classes.</summary>
+/// <typeparam name="T">Class you want to be singleton</typeparam>
 public class Singleton<T> : MonoBehaviour where T : Component
 {
+    /* Class instance */
     private static T m_Instance;
 
+    /* Instance getter (and setter if no gameobject with and instance of this class exists) */
     public static T Instance
     {
         get
