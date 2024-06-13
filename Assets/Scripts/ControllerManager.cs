@@ -5,8 +5,9 @@ using UnityEngine.InputSystem;
 
 public class ControllerManager : Singleton<ControllerManager>
 { 
-    private Gamepad m_Controller = null;
+    private Gamepad m_Controller = null;    /* Controller */
 
+    /// <summary>Currently used controller getter/setter.</summary>
     public Gamepad UsedController
     {
         get
@@ -18,6 +19,7 @@ public class ControllerManager : Singleton<ControllerManager>
     // Start is called before the first frame update
     void Awake()
     {
+        /* Fetching and showing controller */
         m_Controller = Gamepad.current;
         if (Gamepad.current == null)
         {
@@ -32,14 +34,5 @@ public class ControllerManager : Singleton<ControllerManager>
             m_Controller = DS4Custom.GetController();
             Debug.Log("Using: Dual Shock 4");
         }
-
-        //if (m_Controller == null)
-        //    Cursor.lockState = CursorLockMode.Locked;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
