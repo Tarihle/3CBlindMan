@@ -22,7 +22,7 @@ public class Particles : MonoBehaviour
     private float m_ParticleSize = 0.05f;   /* Size of individual particles */
 
     private ParticleSystem m_ParticleSystem;/* Particle System */
-    private SphereCollider m_RenderSphere;  /* Sphere of radius m_Distance where the partciles are rendered */
+    private SphereCollider m_RenderSphere;  /* Sphere of radius m_Distance where the particles are rendered */
 
 
     // Start is called before the first frame update
@@ -45,6 +45,7 @@ public class Particles : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        /* Enabling the particles when the player is in the render sphere */
         if (!other.gameObject.CompareTag("Player"))
             return;
 
@@ -54,16 +55,11 @@ public class Particles : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        /* Disabling the particles when the player out of the render sphere */
         if (!other.gameObject.CompareTag("Player"))
             return;
 
         var SystemEmissions = m_ParticleSystem.emission;
         SystemEmissions.enabled = false;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
