@@ -157,7 +157,7 @@ Shader "Vefects/SH_Vefects_VFX_Distortion"
 			
 			Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
 			ZWrite Off
-			ZTest LEqual
+			ZTest Always
 			Offset 0 , 0
 			ColorMask RGBA
 			
@@ -455,7 +455,7 @@ Shader "Vefects/SH_Vefects_VFX_Distortion"
 			Tags { "LightMode"="ShadowCaster" }
 
 			ZWrite On
-			ZTest LEqual
+			ZTest Always
 			AlphaToMask Off
 			ColorMask 0
 

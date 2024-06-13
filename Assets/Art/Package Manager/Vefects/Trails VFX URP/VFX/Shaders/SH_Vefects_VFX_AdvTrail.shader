@@ -167,7 +167,7 @@ Shader "Vefects/SH_Vefects_VFX_AdvTrail"
 			
 			Blend One One, One OneMinusSrcAlpha
 			ZWrite Off
-			ZTest LEqual
+			ZTest Always
 			Offset 0 , 0
 			ColorMask RGBA
 			

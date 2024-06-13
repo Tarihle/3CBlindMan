@@ -491,7 +491,7 @@ Shader "/_Vefects_/T/SH_Vefects_VFX_Distor"
 			Tags { "LightMode"="ShadowCaster" }
 
 			ZWrite On
-			ZTest LEqual
+			ZTest Always
 			AlphaToMask Off
 			ColorMask 0
 
