@@ -34,7 +34,7 @@ Shader "Always_On_Top"
         Cull Off
         ZTest Off 
         ZWrite Off 
-        ColorMask [_ColorMask] 
+        ColorMask [_ColorMask]
         // GD
 
         Pass
