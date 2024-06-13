@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class LevelTrigger : MonoBehaviour
 {
@@ -21,9 +22,46 @@ public class LevelTrigger : MonoBehaviour
     [SerializeField] TriggerType m_TriggerBy;
     [SerializeField] GameObject m_Object;
 
+
     [Header("Events")]
     [SerializeField] UnityEvent m_OnTrigger;
-    
+
+    private Gamepad m_Controller;
+
+    void Start()
+    {
+        m_Controller = Singleton<ControllerManager>.Instance.UsedController;
+    }
+
+    private void Update()
+    {
+        m_Controller = Gamepad.current;
+
+        if (m_Controller != null)
+        {
+            // Switch to the next scene
+            if (m_Controller.dpad.right.wasPressedThisFrame || m_Controller.dpad.up.wasPressedThisFrame)
+            {
+                SwitchToNextScene();
+            }
+
+            // Switch to the previous scene
+            if (m_Controller.dpad.left.wasPressedThisFrame || m_Controller.dpad.down.wasPressedThisFrame)
+            {
+                SwitchToPreviousScene();
+            }
+        }
+
+        if (Keyboard.current.iKey.wasPressedThisFrame)
+        {
+            SwitchToNextScene();
+        }
+        if (Keyboard.current.uKey.wasPressedThisFrame)
+        {
+            SwitchToPreviousScene();
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (m_Triggered) return;
@@ -38,5 +76,19 @@ public class LevelTrigger : MonoBehaviour
     public void ChangeScene()
     {
         SceneManager.LoadScene(m_sceneToLoad);
+    }
+
+    private void SwitchToNextScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneIndex = (currentSceneIndex + 1) % SceneManager.sceneCountInBuildSettings;
+        SceneManager.LoadScene(nextSceneIndex);
+    }
+
+    private void SwitchToPreviousScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int previousSceneIndex = (currentSceneIndex - 1 + SceneManager.sceneCountInBuildSettings) % SceneManager.sceneCountInBuildSettings;
+        SceneManager.LoadScene(previousSceneIndex);
     }
 }
