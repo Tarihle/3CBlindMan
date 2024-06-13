@@ -52,11 +52,12 @@ public class LevelTrigger : MonoBehaviour
             }
         }
 
-        if (Keyboard.current.iKey.wasPressedThisFrame)
+        if (Input.GetKeyUp(KeyCode.I))
         {
             SwitchToNextScene();
         }
-        if (Keyboard.current.uKey.wasPressedThisFrame)
+
+        if (Input.GetKeyUp(KeyCode.U))
         {
             SwitchToPreviousScene();
         }

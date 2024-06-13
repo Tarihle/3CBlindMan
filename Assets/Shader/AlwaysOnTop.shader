@@ -39,8 +39,8 @@ Shader "Always_On_Top"
 
         Pass
         {
-            // Removes the front facing triangles, this enables us to create the wireframe for those behind.
-            Cull Front
+            // Removes the back facing triangles, this enables us to create the wireframe for those behind.
+            Cull Back
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
