@@ -6,10 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/HomeScene.unity
+    path: Assets/Scenes/ZooTest.unity
     guid: 5677594d794133d49a4ec0d9173ebefc
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/HomeScene.unity
+    guid: 0aac541a0c6309247a6741fc0dc612e9
+  - enabled: 1
+    path: Assets/Scenes/StreeSceneV2.unity
+    guid: 638b075b9238fc146905f27e787d357a
+  - enabled: 1
+    path: Assets/Scenes/StoreZoo.unity
+    guid: 307905d8d3f6911458825b0c69a03a12
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 535deca1f116c4e43ad04ed3df7b4775, type: 2}

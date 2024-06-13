@@ -267,7 +267,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Speed: 3.5
   m_DeltaFootstep: 1
-  m_ThrowingForce: 30
+  m_StepObjective: 10
+  m_SlamColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_NumberWaves: 0
   m_AnimationCurve:
@@ -310,6 +311,7 @@ MonoBehaviour:
   m_Scale: 10
   m_GrabDistance: 4
   m_HoldDistance: 1
+  m_ThrowingForce: 30
   OnFootstep:
     m_PersistentCalls:
       m_Calls:
@@ -534,7 +536,7 @@ MonoBehaviour:
   m_LiftUpSpeed: 40
   m_LiftMaxAngle: 70
   m_SlamSpeed: 5
-  m_SlamPowerFactor: 0.2
+  m_SlamPowerFactor: 0.4
   m_RattleSpeed: 50
   m_SwingSpeed: 300
   m_ConstYawLimit: 75

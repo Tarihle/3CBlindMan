@@ -9,7 +9,7 @@ public class SoundPlayer : MonoBehaviour
     {
         E_SOLO,
         E_LIST,
-        E_STANDARD,
+        E_STANDARDRANDOM,
         E_SHUFFLE,
         E_AVOIDREPEATINGLAST
     }
@@ -47,7 +47,7 @@ public class SoundPlayer : MonoBehaviour
             case PLAYMODE.E_LIST:
                 //PlayList();
                 break;
-            case PLAYMODE.E_STANDARD:
+            case PLAYMODE.E_STANDARDRANDOM:
                 PlayRandomStandard();
                 break;
             case PLAYMODE.E_SHUFFLE:
@@ -65,6 +65,7 @@ public class SoundPlayer : MonoBehaviour
     {
         if (m_AudioClips == null)
             return;
+
         m_MainSource.clip = m_AudioClips[0];
         m_MainSource.Play();
     }

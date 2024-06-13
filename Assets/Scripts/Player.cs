@@ -18,9 +18,11 @@ public class Player : MonoBehaviour
     [Tooltip("Time between each footstep (in seconds)")]
     private float m_DeltaFootstep = 1f; /* Time between each footstep (in seconds) */
     [SerializeField]
-    [Range(0.1f, 50f)]
-    [Tooltip("Force at which grabbed object are thrown")]
-    private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
+    [Tooltip("Number of steps to enable cane slam")]
+    private uint m_StepObjective = 1;   /* Number of steps to enable cane slam */
+    [SerializeField]
+    [Tooltip("Slam activated color")]
+    Color m_SlamColor = Color.yellow;   /* Slam activated color */
 
     ////////////////////////////////////////////////////////////
 
@@ -37,16 +39,40 @@ public class Player : MonoBehaviour
     private float m_YawAngle = 0f;              /* Horizontal angle to calculate player's direction */
     private Vector3 m_Direction = Vector3.zero; /* Player's direction */
     private Vector3 m_CamDir = Vector3.zero;    /* Camera's direction */
+    // Direction getter
+    public Vector3 GetDir()
+    {
+        return m_Direction;
+    }
 
     private bool m_IsGrabbing = false;          /* Boolean to check if the player is currently grabbing an object */
     private GameObject m_GrabbedObject;         /* Grabbed object or null if none */
 
     private bool m_GrabButtonToggle = false;
 
-    // Direction getter
-    public Vector3 GetDir()
+    private bool m_CanMove = true;
+    // CanMove getter
+    public bool MovementEnabler
     {
-        return m_Direction;
+        get { return m_CanMove; }
+
+        set { m_CanMove = value; }
+    }
+
+    private bool m_CanRelease = true;
+
+    private uint m_StepCounter = 0;             /* Step counter for cane slam cooldown */
+    // StepCounter getter/setter
+    public uint StepCounter
+    {
+        get { return m_StepCounter; }
+
+        set { m_StepCounter = value; }
+    }
+
+    public bool CanSlam() 
+    { 
+        return (m_StepCounter >= m_StepObjective);
     }
 
     ////////////////////////////////////////////////////////////
@@ -75,6 +101,7 @@ public class Player : MonoBehaviour
 
     ////////////////////////////////////////////////////////////    
 
+    [Header("Grab parameters")]
     //[SerializeField]
     //[Tooltip("Thickness of the raycast/Radius of the Deadzone sphere")]
     //[Range(0.1f, 5f)]
@@ -87,6 +114,10 @@ public class Player : MonoBehaviour
     [Range(0.1f, 10f)]
     [Tooltip("Distance the grabbed object is held at")]
     private float m_HoldDistance = 2f;      /* Distance the grabbed object is held at */
+    [SerializeField]
+    [Range(0.1f, 50f)]
+    [Tooltip("Force at which grabbed object are thrown")]
+    private float m_ThrowingForce = 10f; /* Force at which grabbed object are thrown */
 
     ////////////////////////////////////////////////////////////
 
@@ -121,6 +152,7 @@ public class Player : MonoBehaviour
             yield break;
 
         m_IsFootstepPlaying = true;
+        m_StepCounter += 1;
 
         /* Coordinates of the player on the ground */
         Vector3 wavePosition = transform.position - new Vector3(0f, m_PlayerHeight, 0f);
@@ -219,13 +251,26 @@ public class Player : MonoBehaviour
             //Debug.Log("Hit" + hit.collider.gameObject.name);
             if (hit.collider.gameObject.GetComponent<Grabbable>() != null)
             {
-                Debug.Log("Grabbing object");
 
                 m_GrabbedObject = hit.collider.gameObject;
                 m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = true;
                 m_GrabbedObject.GetComponent<Collider>().isTrigger = true;
                 m_IsGrabbing = !m_IsGrabbing;
                 m_GrabbedObject.GetComponent<ShaderChangeable>().ChangetoFresnel();
+
+                Debug.Log("Grabbing object: " + m_GrabbedObject.name);
+
+                if (m_GrabbedObject.name == "Cake")
+                {
+                    m_CanRelease = false;
+                    m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
+                }
+            }
+
+            if (hit.collider.gameObject.GetComponent<SoundEmittingObject>() != null)
+            {
+                SoundEmittingObject emitter = hit.collider.gameObject.GetComponent<SoundEmittingObject>();
+                emitter.EmitterEnabler = !emitter.EmitterEnabler;
             }
         }
         else
@@ -239,7 +284,7 @@ public class Player : MonoBehaviour
     {
         Debug.Log("Releasing object");
 
-        if (m_GrabbedObject != null)
+        if (m_GrabbedObject != null && m_CanRelease)
         {
             m_GrabbedObject.GetComponent<Rigidbody>().isKinematic = false;
             m_GrabbedObject.GetComponent<Collider>().isTrigger = false;
@@ -260,7 +305,7 @@ public class Player : MonoBehaviour
 
     private void ThrowHandler()
     {
-        if (!m_IsGrabbing)
+        if (!m_IsGrabbing || !m_CanRelease)
             return;
 
         if ((Input.GetKeyDown(KeyCode.X) || m_Controller != null && (m_Controller.rightShoulder.isPressed || m_Controller.leftShoulder.isPressed))
@@ -298,11 +343,14 @@ public class Player : MonoBehaviour
         GrabHandler();
         ThrowHandler();
 
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
-            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
-            movement += KeyboardHandler();
-        else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0))
-            movement += StickHandler();
+        if (m_CanMove)
+        { 
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
+                Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+                movement += KeyboardHandler();
+            else if (m_Controller != null && (m_Controller.leftStick.value.y != 0 || m_Controller.leftStick.value.x != 0))
+                movement += StickHandler();
+        }
 
         //////////
 
@@ -313,5 +361,7 @@ public class Player : MonoBehaviour
         {
             UpdateGrabbedObjectPosition();
         }
+        if (m_StepCounter == m_StepObjective)
+            m_Cane.ChangeColor(m_SlamColor);
     }
 }
