@@ -33,10 +33,14 @@ public class SoundPlayer : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        /* We need an AudioSource to play sounds, so we add one */
         m_MainSource = gameObject.AddComponent<AudioSource>();
+
+        /* Setting volume */
         m_MainSource.volume = m_Volume;
     }
 
+    /// <summary>Plays a sound depending on the chosen play mode.</summary>
     public void PlaySound()
     {
         switch (m_RandomMode)
@@ -61,7 +65,8 @@ public class SoundPlayer : MonoBehaviour
         }
     }
 
-    void PlaySolo()
+    /// <summary>Plays the first clip in the container.</summary>
+    private void PlaySolo()
     {
         if (m_AudioClips == null)
             return;
@@ -70,18 +75,13 @@ public class SoundPlayer : MonoBehaviour
         m_MainSource.Play();
     }
 
-    void PlayRandomStandard()
+    /// <summary>Plays a random clip in the container without removing it from the queue.</summary>
+    private void PlayRandomStandard()
     {
         if (m_AudioClips == null)
             return;
         int rand = RandomNumberGenerator.GetInt32(m_AudioClips.Length - 1);
         m_MainSource.clip = m_AudioClips[rand];
         m_MainSource.Play();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
