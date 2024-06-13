@@ -369,7 +369,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 94200d108e8f49640b23816043a2d9bf, type: 3}
   - {fileID: 8300000, guid: 8a6d30c7b243ff248bc59356a876c677, type: 3}
   m_RandomMode: 2
-  m_Volume: 1
+  m_Volume: 0.5
 --- !u!1 &9039264541403583986
 GameObject:
   m_ObjectHideFlags: 0
