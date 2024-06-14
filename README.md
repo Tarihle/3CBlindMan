@@ -5,7 +5,17 @@
 
 School project which goal is to create an original character/camera controller.
 
-We are team alderaan and our game is based on a blind man
+Out of Sight is a game in which the player controls a visually impaired person.
+In addition to having heightened senses, the player character is endowed with a sixth sense called echolocation.
+It enables him to detect certain waves passing over matter.
+Using your cane, try to find your way around to achieve objectives that are easy but made complex by your disability.
+
+////
+
+Out of Sight est un jeu ou le joueur dirige une personne malvoyante.
+En plus d'avoir des sens plus développés, le personnage joueur est dôté d'un sixième sens nommé écholocalisation.
+Il lui permet de détecter certaines ondes qui passent passent sur la matiere.
+A l'aide de votre canne, tentez de vous repérer pour mener des objectifs faciles mais rendus complexes de par votre handicap.
 
 ## Running the game
 Double click on the executable file
