@@ -485,8 +485,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1df8065e66c1504fb9fa7ba79168bfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Height: 0.6
-  m_Distance: 1
+  m_Height: 0.7
+  m_Distance: 0.8
   m_Player: {fileID: 9039264541201678114}
   m_IsIdleSonarOn: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -563,10 +563,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.035750747
-  m_Height: 2.0491438
+  m_Radius: 0.02
+  m_Height: 0.42447567
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0.0000011429946, y: -0.8527428, z: 0}
 --- !u!1 &9039264541628401016
 GameObject:
   m_ObjectHideFlags: 0
