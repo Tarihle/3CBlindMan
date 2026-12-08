@@ -21,7 +21,7 @@ A l'aide de votre canne, tentez de vous repérer pour mener des objectifs facile
 Double click on the executable file
 OR
 ```bash
-git clone ssh://git@git.isartintra.com:2424/2023/MTL_3C/Alderaan.git # clone this repo
+git clone https://github.com/Tarihle/3CBlindMan.git # clone this repo
 cd Alderaan
 ./Alderaan.exe # this runs the built game
 ```
